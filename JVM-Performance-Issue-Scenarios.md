@@ -26,11 +26,11 @@
     * Using VM Options
 
 * Thread doesn't terminate
-  |- High heap usage
-  |- High memory usage
-  |- Deadlocks
-  |- Check CPU time
-  |- Check priority
+  * High heap usage
+  * High memory usage
+  * Deadlocks
+  * Check CPU time
+  * Check priority
 
 * Application crashes
-  |- Out of heap memory
+  * Out of heap memory
