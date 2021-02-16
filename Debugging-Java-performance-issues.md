@@ -92,7 +92,13 @@
 * Additional approaches.
 
 
-## Comparison of all known approaches (VM options, jStack, jMap, jVisualVM etc)
+## Tools comparison (VM options, jStack, jMap, jVisualVM etc)
+
+|                |JDK (jmap, jstack etc)         |VisualVM                     |Flight Recorder              |jVaidhiyar                   |
+|----------------|-------------------------------|-----------------------------|-----------------------------|-----------------------------|
+|Thread info     |`'Isn't this fun?'`            |'Isn't this fun?'            |'Isn't this fun?'            |'Isn't this fun?'            |
+|Heap info       |`"Isn't this fun?"`            |"Isn't this fun?"            |'Isn't this fun?'            |'Isn't this fun?'            |
+|Runtime friendly|`-- is en-dash, --- is em-dash`|-- is en-dash, --- is em-dash|'Isn't this fun?'            |'Isn't this fun?'            |
 
 ## Questions?
 
