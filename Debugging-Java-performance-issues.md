@@ -49,11 +49,11 @@
 ### Scenario 1 - CPU hogger thread/s.
 #### Symptoms
 #### Triage process
-* Using jStack
-* Using jVisualVM
-* Using jFlightRecorder
-* Using jVaidhiyar
-* Additional approaches.
+##### Using jStack
+##### Using jVisualVM
+##### Using jFlightRecorder
+##### Using jVaidhiyar
+##### Additional approaches.
 #### Problem in code
 ```
 ```
@@ -61,12 +61,12 @@
 ### Scenario 2 - Heap hogger thread/s.
 #### Symptoms
 #### Triage process
-* Using jStack
-* Using jMap
-* Using jVisualVM
-* Using jFlightRecorder
-* Using jVaidhiyar
-* Additional approaches.
+##### Using jStack
+##### Using jMap
+##### Using jVisualVM
+##### Using jFlightRecorder
+##### Using jVaidhiyar
+##### Additional approaches.
 #### Problem in code
 ```
 ```
@@ -74,13 +74,13 @@
 ### Scenario 3 - High GC activity.
 #### Symptoms
 #### Triage process
-* Using jStack
-* Using jMap
-* Using jVisualVM
-* Using jFlightRecorder
-* Using VM options
-* Using jVaidhiyar
-* Additional approaches.
+##### Using jStack
+##### Using jMap
+##### Using jVisualVM
+##### Using jFlightRecorder
+##### Using VM options
+##### Using jVaidhiyar
+##### Additional approaches.
 #### Problem in code
 ```
 ```
@@ -88,24 +88,23 @@
 ### Scenario 4 - Application crash.
 #### Symptoms
 #### Triage process
-* Using crash logs
-* Using VM Options
-* Using heap dump
-* Using OS logs
-* Using jStack
-* Using jMap
-* Using jVisualVM
-* Using jFlightRecorder
-* Using VM options
-* Using jVaidhiyar
-* Additional approaches.
+##### Using crash logs
+##### Using VM Options
+##### Using heap dump
+##### Using OS logs
+##### Using jStack
+##### Using jMap
+##### Using jVisualVM
+##### Using jFlightRecorder
+##### Using VM options
+##### Using jVaidhiyar
+##### Additional approaches.
 #### Problem in code
 ```
 ```
 
 
 ## Tools comparison (VM options, jStack, jMap, jVisualVM etc)
-
 |                |JDK (jmap, jstack etc)         |VisualVM                     |Flight Recorder              |jVaidhiyar                   |
 |----------------|-------------------------------|-----------------------------|-----------------------------|-----------------------------|
 |Thread info     |`'Isn't this fun?'`            |'Isn't this fun?'            |'Isn't this fun?'            |'Isn't this fun?'            |
