@@ -54,6 +54,9 @@
 * Using jFlightRecorder
 * Using jVaidhiyar
 * Additional approaches.
+#### Problem in code
+```
+```
 
 ### Scenario 2 - Heap hogger thread/s.
 #### Symptoms
@@ -64,6 +67,9 @@
 * Using jFlightRecorder
 * Using jVaidhiyar
 * Additional approaches.
+#### Problem in code
+```
+```
 
 ### Scenario 3 - High GC activity.
 #### Symptoms
@@ -75,6 +81,9 @@
 * Using VM options
 * Using jVaidhiyar
 * Additional approaches.
+#### Problem in code
+```
+```
 
 ### Scenario 4 - Application crash.
 #### Symptoms
@@ -90,6 +99,9 @@
 * Using VM options
 * Using jVaidhiyar
 * Additional approaches.
+#### Problem in code
+```
+```
 
 
 ## Tools comparison (VM options, jStack, jMap, jVisualVM etc)
