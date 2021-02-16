@@ -34,3 +34,66 @@
 
 * Application crashes
   * Out of heap memory
+
+***
+# Presentation layout
+
+## Introduction
+
+## Target Audience
+
+## JVM memory layout
+
+## Not so perfect application
+
+### Scenario 1 - CPU hogger thread/s.
+#### Symptoms
+#### Triage process
+* Using jStack
+* Using jVisualVM
+* Using jFlightRecorder
+* Using jVaidhiyar
+* Additional approaches.
+
+### Scenario 2 - Heap hogger thread/s.
+#### Symptoms
+#### Triage process
+* Using jStack
+* Using jMap
+* Using jVisualVM
+* Using jFlightRecorder
+* Using jVaidhiyar
+* Additional approaches.
+
+### Scenario 3 - High GC activity.
+#### Symptoms
+#### Triage process
+* Using jStack
+* Using jMap
+* Using jVisualVM
+* Using jFlightRecorder
+* Using VM options
+* Using jVaidhiyar
+* Additional approaches.
+
+### Scenario 4 - Application crash.
+#### Symptoms
+#### Triage process
+* Using crash logs
+* Using VM Options
+* Using heap dump
+* Using OS logs
+* Using jStack
+* Using jMap
+* Using jVisualVM
+* Using jFlightRecorder
+* Using VM options
+* Using jVaidhiyar
+* Additional approaches.
+
+
+## Comparison of all known approaches (VM options, jStack, jMap, jVisualVM etc)
+
+## Questions?
+
+## Thank you
