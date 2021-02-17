@@ -38,19 +38,19 @@
 ***
 # Presentation layout
 
-## Introduction
+## Introduction - Ranjan
 
-## Target Audience
+## Target Audience - Ranjan
 
-## JVM memory layout
+## JVM memory layout - Silvia
 
-## Garbage Collection in Java
+## Garbage Collection in Java - Silvia
 
-### Types of garbage collectors
+### Types of garbage collectors - Silvia
 
 ## Not so perfect application
 
-### Scenario 1 - CPU hogger thread/s.
+### Scenario 1 - CPU hogger thread/s.  - Silvia
 #### Symptoms
 #### Triage process
 ##### Using jStack
@@ -64,7 +64,7 @@
 #### Remediation steps
 
 
-### Scenario 2 - Heap hogger thread/s.
+### Scenario 2 - Heap hogger thread/s. - Ranjan
 #### Symptoms
 #### Triage process
 ##### Using jStack
@@ -79,7 +79,7 @@
 #### Remediation steps
 
 
-### Scenario 3 - High GC activity.
+### Scenario 3 - High GC activity. - Silvia
 #### Symptoms
 #### Triage process
 ##### Using jStack
@@ -94,7 +94,7 @@
 ```
 #### Remediation steps
 
-### Scenario 4 - Application crash.
+### Scenario 4 - Application crash. - Ranjan
 #### Symptoms
 #### Triage process
 ##### Using crash logs
