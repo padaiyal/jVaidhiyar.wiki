@@ -55,6 +55,7 @@
 ##### Using jVaidhiyar
 ##### Additional approaches.
 #### Problem in code
+#### Remediation steps
 ```
 ```
 
@@ -68,6 +69,7 @@
 ##### Using jVaidhiyar
 ##### Additional approaches.
 #### Problem in code
+#### Remediation steps
 ```
 ```
 
@@ -82,6 +84,7 @@
 ##### Using jVaidhiyar
 ##### Additional approaches.
 #### Problem in code
+#### Remediation steps
 ```
 ```
 
@@ -100,6 +103,7 @@
 ##### Using jVaidhiyar
 ##### Additional approaches.
 #### Problem in code
+#### Remediation steps
 ```
 ```
 
