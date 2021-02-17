@@ -44,6 +44,10 @@
 
 ## JVM memory layout
 
+## Garbage Collection in Java
+
+### Types of garbage collectors
+
 ## Not so perfect application
 
 ### Scenario 1 - CPU hogger thread/s.
