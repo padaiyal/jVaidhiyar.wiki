@@ -55,9 +55,10 @@
 ##### Using jVaidhiyar
 ##### Additional approaches.
 #### Problem in code
+```
+```
 #### Remediation steps
-```
-```
+
 
 ### Scenario 2 - Heap hogger thread/s.
 #### Symptoms
@@ -69,9 +70,10 @@
 ##### Using jVaidhiyar
 ##### Additional approaches.
 #### Problem in code
+```
+```
 #### Remediation steps
-```
-```
+
 
 ### Scenario 3 - High GC activity.
 #### Symptoms
@@ -84,9 +86,9 @@
 ##### Using jVaidhiyar
 ##### Additional approaches.
 #### Problem in code
+```
+```
 #### Remediation steps
-```
-```
 
 ### Scenario 4 - Application crash.
 #### Symptoms
@@ -103,9 +105,10 @@
 ##### Using jVaidhiyar
 ##### Additional approaches.
 #### Problem in code
+```
+```
 #### Remediation steps
-```
-```
+
 
 
 ## Tools comparison (VM options, jStack, jMap, jVisualVM etc)
