@@ -99,7 +99,6 @@
 #### Triage process
 ##### Using crash logs
 ##### Using VM Options
-##### Using heap dump
 ##### Using OS logs
 ##### Using jStack
 ##### Using jMap
