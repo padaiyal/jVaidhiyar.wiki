@@ -104,8 +104,6 @@ To use CMS add the option `-XX:+USeParNewGC`
 
 ### Scenario 1 - CPU hogger thread/s.  - Silvia
 #### Symptoms
-* Java application perform slower and may also slow down the system.
-* System may be unresponsive.
 #### Triage process
 ##### Using jStack
 ##### Using jVisualVM
@@ -129,17 +127,35 @@ To use CMS add the option `-XX:+USeParNewGC`
 ##### Using jFlightRecorder
 ##### Using jVaidhiyar
 ##### Additional approaches.
-#### Problem in code
+#### Trigger code
 ```
+import java.util.Random;
+
+public class MemoryHogger {
+  public static String generateRandomString(int length) {
+    Random random = new Random();
+    return random.ints(65, 124)
+        .limit(length)
+        .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append)
+        .toString();
+  }
+
+  public static void main(String[] args) {
+    // Generates a memory load greater than 32_000_000 * 4 bytes ~128MB.
+    String randomString = generateRandomString(32_000_000);
+    System.out.println(randomString);
+  }
+}
 ```
 #### Remediation steps
+* Fix the code logic.
+* Add hard limits to size of inputs.
+* Add hard limits to size of outputs.
+* If hard limits aren't possible, add a soft limit after which a warning will be generated.
 
 
 ### Scenario 3 - High GC activity. - Silvia
 #### Symptoms
-* Java application will have higher CPU usage as the Garbage Collector may need to work overtime to sweep unused objects from the heap.
-* Java application could crash with ```java.lang.OutOfMemoryError: Java heap space``` if the Garbage Collector is not able to deallocate more memory than it has to allocate.
-
 #### Triage process
 ##### Using jStack
 ##### Using jMap
