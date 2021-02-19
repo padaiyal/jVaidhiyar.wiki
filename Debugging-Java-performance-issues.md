@@ -104,6 +104,8 @@ To use CMS add the option `-XX:+USeParNewGC`
 
 ### Scenario 1 - CPU hogger thread/s.  - Silvia
 #### Symptoms
+* Java application perform slower and may also slow down the system.
+* System may be unresponsive.
 #### Triage process
 ##### Using jStack
 ##### Using jVisualVM
@@ -156,6 +158,9 @@ public class MemoryHogger {
 
 ### Scenario 3 - High GC activity. - Silvia
 #### Symptoms
+* Java application will have higher CPU usage as the Garbage Collector may need to work overtime to sweep unused objects from the heap.
+* Java application could crash with java.lang.OutOfMemoryError: Java heap space if the Garbage Collector is not able to deallocate more memory than it has to allocate.
+
 #### Triage process
 ##### Using jStack
 ##### Using jMap
