@@ -38,9 +38,13 @@
 ***
 # Presentation layout
 
-## Introduction - Ranjan
+## Introduction
+With heavy advancements in Java, the number and scale of deployments are ever increasing. With such growth, understanding how to debug memory and CPU performance issues related to the java application and JVM are critical to ensure smooth operation. This document will go through performance issue scenarios and provide an overview of tools/scripts/processes to triage and eventually understand the problem to a level where the next step would be to fix it.
+We will go through heap dumps, thread dumps, process crash logs etc
 
-## Target Audience - Ranjan
+## Target Audience
+* Developers who are familiar with Java. 
+* Developers who would like to know more about triaging performance issues in java applications.
 
 ## JVM memory layout - Silvia
 Java Virtual Machine or JVM is responsible for translating Java bytecode into native machine code. JVM is formed by three main components: ClassLoader, Runtime Data Area and the Execution Engine. The Class loader is responsible for loading the Java Classes into JVM.  The Runtime Data Area stores all the data that will be used during the execution of the program. And finally, the Execution Engine deals mainly with running the application. In this article, we will focus on the Runtime Data Area or JVM Memory.  The JVM memory has five sections that store different data: Method Area, Heap Area, Stack Memory, PC Register, Native Method Stack.
@@ -114,6 +118,8 @@ To use CMS add the option `-XX:+USeParNewGC`
 
 ### Scenario 2 - Heap hogger thread/s. - Ranjan
 #### Symptoms
+* Java application memory usage is higher than usual.
+* Java application memory usage is close to the maximum alloccatable heap memory (Represented by the `Xmx` VM option)
 #### Triage process
 ##### Using jStack
 ##### Using jMap
@@ -144,6 +150,7 @@ To use CMS add the option `-XX:+USeParNewGC`
 
 ### Scenario 4 - Application crash. - Ranjan
 #### Symptoms
+* Java application/service stopped abruptly.
 #### Triage process
 ##### Using crash logs
 ##### Using VM Options
