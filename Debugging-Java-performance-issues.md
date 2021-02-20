@@ -108,14 +108,13 @@ To use CMS add the option `-XX:+USeParNewGC`
 * Java application has lower performance and may also slow down the system.
 * System may be unresponsive.
 #### Triage process
-* Using jStack
-* Using jMap
-* Using jVisualVM
-* Using jFlightRecorder
-* Using jVaidhiyar
+* [Using jStack](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jstack)
+* [Using jVisualVM](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#thread-information)
+* [Using jFlightRecorder](https://github.com/padaiyal/jVaidhiyar/wiki/Flight-Recorder#thread-information)
+* [Using jVaidhiyar](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#thread-information)
 ### Additional approaches
 #### Trigger code
-The following code 
+The following code iterates a number of times and during each iteration it increases the value of the counter by 1 and then prints the new value. The large number of iterations provided increases the CPU usage that the program needs to execute and thus hoggers the limited CPU resources available.
 ```
 public class CpuHogger{
   public static void work(long maxIterations) {
@@ -132,7 +131,7 @@ public class CpuHogger{
 }
 ```
 #### Remediation steps
-
+* Add maximum and minimum value for numeric input.
 
 ### Scenario 2 - Heap hogger thread/s. - Ranjan
 #### Symptoms
@@ -178,11 +177,10 @@ public class MemoryHogger {
 * Java application could crash with `java.lang.OutOfMemoryError: Java heap space` if the Garbage Collector is not able to deallocate more memory than it has to allocate.
 
 #### Triage process
-* Using jStack
-* Using jMap
-* Using jVisualVM
-* Using jFlightRecorder
-* Using jVaidhiyar
+* [Using jStack](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jstack-1)
+* [Using jVisualVM](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#garbage-collection-information)
+* [Using jFlightRecorder](https://github.com/padaiyal/jVaidhiyar/wiki/Flight-Recorder#garbage-collection-information)
+* [Using Vaidhiyar](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#garbage-collection-information)
 ### Additional approaches
 #### Trigger code
 
