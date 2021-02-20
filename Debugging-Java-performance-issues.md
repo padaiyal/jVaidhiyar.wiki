@@ -123,6 +123,14 @@ To use CMS add the option `-XX:+USeParNewGC`
 ##### Additional approaches.
 #### Problem in code
 ```
+@Override
+  public void run() {
+    long max_iterations = Long.MAX_VALUE;
+    int counter = 0;
+    for (long i = 0; i < max_iterations; i++) {
+      counter++;
+    }
+  }
 ```
 #### Remediation steps
 
@@ -180,7 +188,38 @@ public class MemoryHogger {
 ##### Additional approaches.
 #### Problem in code
 ```
+import java.util.ArrayList;
+import java.util.List;
 
+public class GcHogger {
+
+  private static class Number {
+    Long valueNumeric;
+    String valueHex;
+    String valueBinary;
+
+    public Number(long numericValue, String valueHex, String valueBinary){
+      this.valueNumeric = numericValue;
+      this.valueHex = valueHex;
+      this.valueBinary = valueBinary;
+    }
+  }
+
+  public static void main(String[] args){
+    long max_iterations = Long.MAX_VALUE;
+    List<Number> someNums = new ArrayList<>();
+    for (long i = 0; i < max_iterations; i++) {
+      //noinspection UnnecessaryBoxing
+      Long value = Long.valueOf(i);
+      String hex = Long.toHexString(i);
+      String binary = Long.toBinaryString(i);
+      Number num = new Number(value, hex, binary);
+      if (i%2 == 0) {
+        someNums.add(num);
+      }
+    }
+  }
+}
 ```
 #### Remediation steps
 
