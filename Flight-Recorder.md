@@ -1,4 +1,4 @@
-Enable jFlightRecorder when running a Java application by adding the following option: <br>
+Enable jFlightRecorder when running a Java application by using the following VM Options: <br>
 `-XX:+UnlockCommercialFeatures -XX:+FlightRecorder -XX:StartFlightRecording=duration=<durationInSeconds>,filename=<jfrFilePath>`
 
 The above option works for Oracle JDK, if you are using OpenJDK (>=8) remove `-XX:+UnlockCommercialFeatures`
