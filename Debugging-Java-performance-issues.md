@@ -58,6 +58,9 @@ This part of the JVM memory area stores all the class-level data (field types, m
 * Class variables
 * Reference to class "Class"
 
+### Program Counter (PC) Register
+It is used to store the application instructions. Each time a new JVM thread is created, it is assigned a new PC Register. This section of the JVM memory does not contain any references to native methods. Instead, those are located in the Native Method Stacks.
+
 ### Heap 
 It stores all the objects and instance variables. Unlike other parts of the memory, it is shared by the JVM threads of the same application. If a Class instance is changed by one thread, the change is viewed across the remaining threads. The size of the heap can be expanded or shrunk depending on the requirements of the computation. The garbage collector generally works in this section by clearing unused objects.
 
@@ -72,22 +75,11 @@ The operand stack is a frame that contains a last-in-first-out (LIFO) stack. It 
 
 The frame data supports constant pool resolution associated with the Class the method being called belongs to,  successful method return and exception dispatch. The reference to a constant pool entry is a symbolic reference, which means it uses an index of the CONSTANT_Class_info. The frame data also needs to support the method's termination, either if it completes successfully or throws an exception. If a function completes without error, the JVM needs to get the invoking method's stack frame, and if there's a returning value, that value needs to be pushed to the operand stack of the invoking function. The data frame stores a reference to the exception table to support JVM with exception dispatch. 
 
-### Program Counter (PC) Register
-It is used to store the application instructions. Each time a new JVM thread is created, it is assigned a new PC Register. This section of the JVM memory does not contain any references to native methods. Instead, those are located in the Native Method Stacks.
-
 ### Native Method Stacks
 Stores Native method data. Native methods are methods that are written in a language other than Java, like C or C++. When a thread calls a Java method, it uses the Java stack, but if it invokes a native method, it uses the Native Method Stacks. The stacks behave differently depending on the language used. If the native method uses a C-linkage model, then C stacks are used.
 
 ## Garbage Collection in Java - Silvia
 
-For each GC:
-* Brief description
-* When does the marking occur?
-* Where is it marked?
-* When does the cleaning occur?
-* When does the stop-the-world event occur?
-* When to use/When not to use?
-* How to configure this GC?
 
 The Garbage Collection is an automatic process whose main task is to free up the memory used by objects no longer used by an application. It also may move the objects to reduce heap fragmentation. There are seven types of GC: Serial Garbage Collector, Parallel Garbage Collector, Concurrent Mark Sweep Garbage Collector, G1 Garbage Collector, Epsilon Garbage Collector, Z Garbage Collector, and Shenandoah Garbage Collector.
 
@@ -113,24 +105,31 @@ To use CMS add the option `-XX:+USeParNewGC`
 
 ### Scenario 1 - CPU hogger thread/s.  - Silvia
 #### Symptoms
-* Java application perform slower and may also slow down the system.
+* Java application has lower performance and may also slow down the system.
 * System may be unresponsive.
 #### Triage process
-##### Using jStack
-##### Using jVisualVM
-##### Using jFlightRecorder
-##### Using jVaidhiyar
-##### Additional approaches.
-#### Problem in code
+* Using jStack
+* Using jMap
+* Using jVisualVM
+* Using jFlightRecorder
+* Using jVaidhiyar
+### Additional approaches
+#### Trigger code
+The following code 
 ```
-@Override
-  public void run() {
-    long max_iterations = Long.MAX_VALUE;
+public class CpuHogger{
+  public static void work(long maxIterations) {
     int counter = 0;
-    for (long i = 0; i < max_iterations; i++) {
+    for (long i = 0; i < maxIterations; i++) {
       counter++;
+      System.out.println(counter);
     }
   }
+  public static void main(String[] args){
+    long maxIterations = Long.MAX_VALUE;
+    work(maxIterations);
+  }
+}
 ```
 #### Remediation steps
 
@@ -140,12 +139,12 @@ To use CMS add the option `-XX:+USeParNewGC`
 * Java application memory usage is higher than usual.
 * Java application memory usage is close to the maximum alloccatable heap memory (Represented by the `Xmx` VM option)
 #### Triage process
-##### Using jStack
-##### Using jMap
-##### Using jVisualVM
-##### Using jFlightRecorder
-##### Using jVaidhiyar
-##### Additional approaches.
+* Using jStack
+* Using jMap
+* Using jVisualVM
+* Using jFlightRecorder
+* Using jVaidhiyar
+### Additional approaches
 #### Trigger code
 ```
 import java.util.Random;
@@ -176,17 +175,18 @@ public class MemoryHogger {
 ### Scenario 3 - High GC activity. - Silvia
 #### Symptoms
 * Java application will have higher CPU usage as the Garbage Collector may need to work overtime to sweep unused objects from the heap.
-* Java application could crash with java.lang.OutOfMemoryError: Java heap space if the Garbage Collector is not able to deallocate more memory than it has to allocate.
+* Java application could crash with `java.lang.OutOfMemoryError: Java heap space` if the Garbage Collector is not able to deallocate more memory than it has to allocate.
 
 #### Triage process
-##### Using jStack
-##### Using jMap
-##### Using jVisualVM
-##### Using jFlightRecorder
-##### Using VM options
-##### Using jVaidhiyar
-##### Additional approaches.
-#### Problem in code
+* Using jStack
+* Using jMap
+* Using jVisualVM
+* Using jFlightRecorder
+* Using jVaidhiyar
+### Additional approaches
+#### Trigger code
+
+The following application creates a large number of instances of Number and adds the even Numbers to a list. The huge number of instances created and the size of each of them (~16 Bytes) triggers the Garbage Collector to clean up the unreferenced objects (i.e. odd Numbers) to avoid an `OutOfMemoryError`. 
 ```
 import java.util.ArrayList;
 import java.util.List;
@@ -204,11 +204,9 @@ public class GcHogger {
       this.valueBinary = valueBinary;
     }
   }
-
-  public static void main(String[] args){
-    long max_iterations = Long.MAX_VALUE;
+  public static void run(long maxIterations) {
     List<Number> someNums = new ArrayList<>();
-    for (long i = 0; i < max_iterations; i++) {
+    for (long i = 0; i < maxIterations; i++) {
       //noinspection UnnecessaryBoxing
       Long value = Long.valueOf(i);
       String hex = Long.toHexString(i);
@@ -219,24 +217,32 @@ public class GcHogger {
       }
     }
   }
+
+  public static void main(String[] args){
+    long maxForLoop = Long.MAX_VALUE;
+    run(maxForLoop);
+  }
 }
 ```
 #### Remediation steps
+* Set a maximum limit for the input.
+* Change the logic of the code, like remove unnecessary object creation.
+* Do not create unnecessary classes, like Number, as Long already has the all the functionality that Number provides.
 
 ### Scenario 4 - Application crash. - Ranjan
 #### Symptoms
 * Java application/service stopped abruptly.
 #### Triage process
-##### Using crash logs
-##### Using VM Options
-##### Using OS logs
-##### Using jStack
-##### Using jMap
-##### Using jVisualVM
-##### Using jFlightRecorder
-##### Using VM options
-##### Using jVaidhiyar
-##### Additional approaches.
+* Using crash logs
+* Using VM Options
+* Using OS logs
+* Using jStack
+* Using jMap
+* Using jVisualVM
+* Using jFlightRecorder
+* Using VM options
+* Using jVaidhiyar
+##### Additional approaches
 #### Problem in code
 ```
 ```
