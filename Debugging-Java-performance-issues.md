@@ -72,7 +72,7 @@ The operand stack is a frame that contains a last-in-first-out (LIFO) stack. It 
 
 The frame data supports constant pool resolution associated with the Class the method being called belongs to,  successful method return and exception dispatch. The reference to a constant pool entry is a symbolic reference, which means it uses an index of the CONSTANT_Class_info. The frame data also needs to support the method's termination, either if it completes successfully or throws an exception. If a function completes without error, the JVM needs to get the invoking method's stack frame, and if there's a returning value, that value needs to be pushed to the operand stack of the invoking function. The data frame stores a reference to the exception table to support JVM with exception dispatch. 
 
-### PC Register
+### Program Counter Register
 It is used to store the application instructions. Each time a new JVM thread is created, it is assigned a new PC Register. This section of the JVM memory does not contain any references to native methods. Instead, those are located in the Native Method Stacks.
 
 ### Native Method Stacks
