@@ -72,7 +72,7 @@ The operand stack is a frame that contains a last-in-first-out (LIFO) stack. It 
 
 The frame data supports constant pool resolution associated with the Class the method being called belongs to,  successful method return and exception dispatch. The reference to a constant pool entry is a symbolic reference, which means it uses an index of the CONSTANT_Class_info. The frame data also needs to support the method's termination, either if it completes successfully or throws an exception. If a function completes without error, the JVM needs to get the invoking method's stack frame, and if there's a returning value, that value needs to be pushed to the operand stack of the invoking function. The data frame stores a reference to the exception table to support JVM with exception dispatch. 
 
-### Program Counter Register
+### Program Counter (PC) Register
 It is used to store the application instructions. Each time a new JVM thread is created, it is assigned a new PC Register. This section of the JVM memory does not contain any references to native methods. Instead, those are located in the Native Method Stacks.
 
 ### Native Method Stacks
@@ -80,18 +80,27 @@ Stores Native method data. Native methods are methods that are written in a lang
 
 ## Garbage Collection in Java - Silvia
 
+For each GC:
+* Brief description
+* When does the marking occur?
+* Where is it marked?
+* When does the cleaning occur?
+* When does the stop-the-world event occur?
+* When to use/When not to use?
+* How to configure this GC?
+
 The Garbage Collection is an automatic process whose main task is to free up the memory used by objects no longer used by an application. It also may move the objects to reduce heap fragmentation. There are seven types of GC: Serial Garbage Collector, Parallel Garbage Collector, Concurrent Mark Sweep Garbage Collector, G1 Garbage Collector, Epsilon Garbage Collector, Z Garbage Collector, and Shenandoah Garbage Collector.
 
 ### Types of garbage collectors - Silvia
 
-**Serial Garbage Collector** works by freezing all the running applications threads in the JVM while doing any garbage collection task. It runs as a single thread. It may not be suitable for a server environment, where there may be multiple requests in a short period. To use this type of Garbage Collector, include the following option `-XX:+UseSerialGC`
+**Serial Garbage Collector** works by freezing all the running applications threads in the JVM while doing any garbage collection task. This event is called stop-world event. It runs as a single thread. It may not be suitable for a server environment, where there may be multiple requests in a short period. To use this type of Garbage Collector, include the following option `-XX:+UseSerialGC`
 
-**Parallel Garbage Collector** works similarly to the Serial Garbage Collector, but instead of running in a single thread, it uses multiple threads to free up memory. To use this GC, include the following option: `-XX:+UseParallelGC`
+**Parallel Garbage Collector** works similarly to the Serial Garbage Collector in the sense that it also stops all runningn JVM threads, but instead of running in a single thread, it uses multiple threads to free up memory. To use this GC, include the following option: `-XX:+UseParallelGC`
 
 **Concurrent Mark Sweep(CMS) Garbage Collector** uses multiple threads that scan the heap to mark instances to delete and then delete them. Unlike Parallel Garbage Collector, it only freezes the application threads when marking the objects as reachable and when there is a change in the heap while doing garbage collection. One of the disadvantages of this algorithm is that it uses more CPU to ensure application data performance. This type of GC has been deprecated since Java9, and it can be replaced with G1 Garbage Collector or Z Garbage Collector.
 To use CMS add the option `-XX:+USeParNewGC`
 
-**G1** or **Garbage First Garbage Collector** was created to suit applications running in a multiprocessor system with a large memory space. It divides the heap into different sections of equal size and keeps track of which region has more unreachable objects and collects them first. To use G1, add option `-XX:+UseG1GC`
+**G1** or **Garbage First Garbage Collector** was created to suit applications running in a multiprocessor system with a large memory space. It divides the heap into different sections of equal size and keeps track of which region has more unreachable objects and collects them first. This GC only triggers the stop-world-event during initial marking of reachable objects and during memory deallocation. To use G1, add option `-XX:+UseG1GC`
 
 **Epsilon Garbage Collector** is a passive garbage collector, which allocates memory for new objects, but it does not collect any unused objects. When the application runs out of heap space, the JVM terminates. The main goal is to analyze application performance, and it can also be used with very short-lived applications. To use Epsilon, add option `-XX:+UseEpsilonGC`
 
