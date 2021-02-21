@@ -108,7 +108,7 @@ It is also known as throughput GC is a multithreaded GC, and like the Serial GC,
 
 #### Concurrent Mark Sweep (CMS) Garbage Collector 
 It is a concurrent multithreaded GC. It uses Mark and Copy in the Young generation and Mark and Sweep in the Old generation. A major flaw of this algorithm is that when the Old generation is fragmented, it needs to trigger a stop-the-world event to compact the Old generation region, defeating the purpose of concurrent mark and sweep [[7]](https://plumbr.io/handbook/garbage-collection-algorithms-implementations).
-#### Concurrent mark and sweep have six phases:
+Concurrent mark and sweep have six phases:
 1. **Initial Mark**: One of the stop-the-world events. During this phase, the GC identifies the objects referenced from the young generation and the GC roots, which are objects that are being referenced by local variables of the currently running method or also static fields.
 2. **Concurrent Mark**: During this phase, the algorithm finds all the referenced objects in the young generation, starting from the objects identified in the previous step.
 3. **Concurrent Preclean**: Whenever the references (unreferenced, referenced by another object, new object,  etc.) were modified by the application, the JVM  mark that area of the heap or "card" as dirty, which lets the GC know that it has to rescan the object and clean the "card." A card can be referenced as dirty if it has a modified bit in the remembered set.
