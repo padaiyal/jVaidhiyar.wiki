@@ -52,7 +52,7 @@ Java Virtual Machine or JVM is responsible for translating Java bytecode into na
 ![JVM structure](https://user-images.githubusercontent.com/24996365/108635626-4e02a780-744e-11eb-972e-eaf856b58699.jpg)
 
 ### Program Counter (PC) Register
-It is used to store the address of the instruction being executed. Each  JVM thread has its own PC Register. This section of the JVM memory does not contain any references to native methods. Instead, those are located in the Native Method Stacks.
+It is used to store the address of the instruction being executed. Each JVM thread has its own PC Register. This section of the JVM memory does not contain any references to native methods. Instead, those are located in the Native Method Stacks [[3]](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html).
 
 ### Stack Memory
 When a new thread is created, a new Stack is created for that specific thread, meaning that no threads can share the same stack. It acts like a last-in-first-out (LIFO). When a new method is called, a new stack frame is pushed onto the stack, and the JVM performs the defined operations. Once the function terminates, the stack frame is popped. The stack frame has three main parts: local variables, operand stack, and frame data [[9]](https://www.artima.com/insidejvm/ed2/jvm.html).
@@ -74,21 +74,21 @@ This part of the JVM memory area stores all the class-level data (field types, m
 * Class variables
 
 ### Heap 
-It stores all the objects and instance variables. Unlike other parts of the memory, it is shared by the JVM threads of the same application. If a Class instance is changed by one thread, the change is viewed across the remaining threads. The size of the heap can be expanded or shrunk depending on the requirements of the computation. The garbage collector or GC generally works in this section by clearing unused objects [[9]](https://www.artima.com/insidejvm/ed2/jvm.html).
+It stores all the objects and instance variables. Unlike other parts of the memory, it is shared by the JVM threads of the same application. If a Class instance is changed by one thread, the change is viewed across the remaining threads. The size of the heap can be expanded or shrunk depending on the requirements of the computation. The garbage collector or GC generally works in this section by clearing unused objects [[3]](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html).
 
 ![Heap layout](https://user-images.githubusercontent.com/24996365/108635625-4d6a1100-744e-11eb-8496-6cd0d847291b.PNG)
 
 In Oracle Hotspot VM and OpenJDK VM, the heap is divided into three sections:
 * **Young generation**: This is where the newly created objects are stored. It is divided into three other sections Eden, Survivor 0, and Survivor 1. Eden is the largest region, and it is where all newly created objects are stored.  The survivor space stores objects that survived the garbage collection in the Eden region.
 * **Old generation**: This is where objects which have survived several garbage collection cycles are stored.
-* **Permanent generation (<= JDK7) and metaspace (>=JDK8)**: This is where class information is stored. It is equal to the Method Area [[1]](https://blogs.oracle.com/jonthecollector/presenting-the-permanent-generation). The main difference between permanent generation and metaspace is that permanent generation had a maximum fixed size which caused an `OutOfMemoryError`. So it was replaced with metaspace which can be resized during runtime (https://www.baeldung.com/java-permgen-metaspace).
+* **Permanent generation (<= JDK7) and metaspace (>=JDK8)**: This is where class information is stored. It is equal to the Method Area [[1]](https://blogs.oracle.com/jonthecollector/presenting-the-permanent-generation). The main difference between permanent generation and metaspace is that permanent generation had a maximum fixed size which caused an `OutOfMemoryError`. So it was replaced with metaspace which can be resized during runtime [[10]]( https://www.baeldung.com/java-permgen-metaspace).
 
-Every time an object survives a GC iteration, the object has aged and based on its age, GC moves them up or promotes them to the next region or generation. From Eden, it moves to Survivor 0, from Survivor 0, it moves up to Survivor 1, and from Survivor 1, the object can be transferred to the Old generation where it will remain until it is no longer referenced. Dividing the heap into generations comes from Ungar's statement: "Most objects die young" (https://people.cs.umass.edu/~emery/classes/cmpsci691s-fall2004/papers/p157-ungar.pdf). Therefore, having a section in the heap where most of the objects will need to be deallocated improves the GC's performance as it won't need to look into the entire heap to find objects to deallocate.
+Every time an object survives a GC iteration, the object has aged and based on its age, GC moves them up or promotes them to the next region or generation. From Eden, it moves to Survivor 0, from Survivor 0, it moves up to Survivor 1, and from Survivor 1, the object can be transferred to the Old generation where it will remain until it is no longer referenced. Dividing the heap into generations comes from Ungar's statement: "Most objects die young" [[16]](https://people.cs.umass.edu/~emery/classes/cmpsci691s-fall2004/papers/p157-ungar.pdf). Therefore, having a section in the heap where most of the objects will need to be deallocated improves the GC's performance as it won't need to look into the entire heap to find objects to deallocate.
 
 
 ## Garbage Collection
 
-The Garbage Collection is an automatic process whose main task is to free up the memory used by objects no longer used by an application. It also may move the instance to reduce heap fragmentation. Heap fragmentation occurs when the GC deallocates non-contiguous memory within the heap, which means free memory "sprinkled" around. Heap fragmentation prevents some objects from being allocated even though there is enough total space to store them. That is because there is not enough contiguous memory to hold the new instance. Preventing GC is done by compacting the used memory. Compacting is triggered differently depending on the GC running in the JVM. Some GC compresses the used memory after every garbage collection, but others compact whenever is needed. 
+The Garbage Collection is an automatic process whose main task is to free up the memory used by objects no longer used by an application. It also may move the instance to reduce heap fragmentation. Heap fragmentation occurs when the GC deallocates non-contiguous memory within the heap, which means free memory "sprinkled" around. Heap fragmentation prevents some objects from being allocated even though there is enough total space to store them. That is because there is not enough contiguous memory to hold the new instance. Preventing GC is done by compacting the used memory. Compacting is triggered differently depending on the GC running in the JVM. Some GC compresses the used memory after every garbage collection, but others compact whenever is needed [[12]](http://ommolketab.ir/aaf-lib/dzdtg33tuzo4y4bd35xg2hmfg3hknl.pdf). 
 
 ![JVM structure](https://user-images.githubusercontent.com/24996365/108635626-4e02a780-744e-11eb-972e-eaf856b58699.jpg)
 
@@ -101,10 +101,10 @@ As mentioned previously, the heap is divided into three sections: The young gene
 The following lists show some of the most popular Garbage Collector Algorithms used:
 
 #### Serial Garbage Collector 
-It is one of the simplest GCs. It is a single-threaded GC, and it will trigger the Stop-the-World event when it processes the heap. In young generations, it uses mark and copy, and in old generations, it uses mark-sweep-compact. It is useful for single-processor systems, like Docker containers and virtual machines. Add the VM option `-XX:+UseSerialGC` to use this GC.
+It is one of the simplest GCs. It is a single-threaded GC, and it will trigger the Stop-the-World event when it processes the heap. In young generations, it uses mark and copy, and in old generations, it uses mark-sweep-compact. It is useful for single-processor systems, like Docker containers and virtual machines [[12]](http://ommolketab.ir/aaf-lib/dzdtg33tuzo4y4bd35xg2hmfg3hknl.pdf). Add the VM option `-XX:+UseSerialGC` to use this GC.
 
 #### Parallel Garbage Collector 
-It is also known as throughput GC is a multithreaded GC, and like the Serial GC, it also triggers a Stop-the-World event when it processes the heap. During minor GC, it marks and copies the referenced objects from one region to another. In Major GC, it uses mark-sweep-compact with multiple threads. It reduces stop-the-world pauses compared to Serial GC, though there is no guarantee that the pauses will be very short compared to the algorithms described below. Add the VM option `-XX:+UseParallelGC` to use this GC.
+It is also known as throughput GC is a multithreaded GC, and like the Serial GC, it also triggers a Stop-the-World event when it processes the heap. During minor GC, it marks and copies the referenced objects from one region to another. In Major GC, it uses mark-sweep-compact with multiple threads. It reduces stop-the-world pauses compared to Serial GC, though there is no guarantee that the pauses will be very short compared to the algorithms described below [[12]](http://ommolketab.ir/aaf-lib/dzdtg33tuzo4y4bd35xg2hmfg3hknl.pdf). Add the VM option `-XX:+UseParallelGC` to use this GC.
 
 #### Concurrent Mark Sweep (CMS) Garbage Collector 
 It is a concurrent multithreaded GC. It uses Mark and Copy in the Young generation and Mark and Sweep in the Old generation. A major flaw of this algorithm is that when the Old generation is fragmented, it needs to trigger a stop-the-world event to compact the Old generation region, defeating the purpose of concurrent mark and sweep [[7]](https://plumbr.io/handbook/garbage-collection-algorithms-implementations).
@@ -116,7 +116,7 @@ It is a concurrent multithreaded GC. It uses Mark and Copy in the Young generati
 5. **Final Remark**: One of the stop-the-world events. Since the previous phases were concurrent, the GC may not have detected some changes, so it tries to identify the remaining referenced objects. It usually runs when the young generation is as empty as possible.
 6. **Concurrent Sweep**: Removes unused objects from the heap.
 
-CMS has been deprecated since JDK 11 and replaced by G1 as the default GC in OpenJDK JVM and HotspotVM. Its main advantage is that it improves latency, but it has worse throughput than Parallel GC with CPU-bound applications.
+CMS has been deprecated since JDK 11 and replaced by G1 as the default GC in OpenJDK JVM and HotspotVM. Its main advantage is that it improves latency, but it has worse throughput than Parallel GC with CPU-bound applications [[12]](http://ommolketab.ir/aaf-lib/dzdtg33tuzo4y4bd35xg2hmfg3hknl.pdf).
 
 Add the VM option `-XX:+UseParNewGC` to use this GC.
 
@@ -127,9 +127,9 @@ It is a concurrent multithreaded GC. It is the default collector since JDK 11 re
 2. **Root region scanning phase**: Scans survivor regions from the initial mark to references to old generation objects. This step runs concurrently, but the young garbage collector can terminate with its stop-the-world event.
 Concurrent marking: Tries to identify the reachable objects in the heap. This phase runs concurrently.
 3. **Remark phase**:  Final identification of the reachable objects. It is a stop-the-world event.
-4. **Cleanup phase**:  This is a partial stop-the-world event. It freezes the running java thread applications when it identifies free regions and regions with garbage objects. This phase runs concurrently after identifying the free regions and adding them to the free list (list to keep track of the areas in memory that are free).
+4. **Cleanup phase**:  This is a partial stop-the-world event. It freezes the running java thread applications when it identifies free regions and regions with garbage objects. This phase runs concurrently after identifying the free regions and adding them to the free list (list to keep track of the areas in memory that are free) [[13]](https://www.oracle.com/technical-resources/articles/java/g1gc.html).
 
-In young generation regions, it marks the referenced objects concurrently. It moves them up to the survivor space or the old generation by copying them from one region to another (with stop-the-world event) [[7]](https://plumbr.io/handbook/garbage-collection-algorithms-implementations). Unlike the previously described GCs, it does not have a full major GC, which is garbage collection on only the old generation but has mixed garbage collection. The mixed garbage collection, triggered after the marking phase, will collect the young generation and a certain number of old regions. It has a default value of 8, but you use the flag `-XX:G1MixedGCCountTarget` to change its value. The chosen regions will be collected based on priority. A section with a higher number of unreferenced data has a higher priority than another area with less garbage, and that is why it is called Garbage First.  Remembered sets are very useful in this situation where there are more regions to monitor. Due to the importance of reducing the stop-the-world event's length, G1 sets its maximum pause time to 200 ms, but this value can be modified by adding `-XX:MaxGCPauseMillis=<newPauseLength>.`
+In young generation regions, it marks the referenced objects concurrently. It moves them up to the survivor space or the old generation by copying them from one region to another (with stop-the-world event) [[7]](https://plumbr.io/handbook/garbage-collection-algorithms-implementations). Unlike the previously described GCs, it does not have a full major GC, which is garbage collection on only the old generation but has mixed garbage collection. The mixed garbage collection, triggered after the marking phase, will collect the young generation and a certain number of old regions. It has a default value of 8, but you use the flag `-XX:G1MixedGCCountTarget` to change its value. The chosen regions will be collected based on priority [[13]](https://www.oracle.com/technical-resources/articles/java/g1gc.html). A section with a higher number of unreferenced data has a higher priority than another area with less garbage, and that is why it is called Garbage First [[15]](https://www.youtube.com/watch?v=trkYGEGT6_w). Remembered sets are very useful in this situation where there are more regions to monitor. Due to the importance of reducing the stop-the-world event's length, G1 sets its maximum pause time to 200 ms, but this value can be modified by adding `-XX:MaxGCPauseMillis=<newPauseLength>.`
 
 Add the VM option `-XX:+UseG1GC` to use this GC.
 
@@ -303,7 +303,8 @@ public class GcHogger {
 9. https://www.artima.com/insidejvm/ed2/jvm.html
 10. https://www.baeldung.com/java-permgen-metaspace
 11. https://www.geeksforgeeks.org/jvm-works-jvm-architecture/
-12. https://www.opsian.com/blog/javas-new-zgc-is-very-exciting/
+12. http://ommolketab.ir/aaf-lib/dzdtg33tuzo4y4bd35xg2hmfg3hknl.pdf
 13. https://www.oracle.com/technical-resources/articles/java/g1gc.html
 14. https://www.tutorialspoint.com/operating_system/os_memory_management.htm 
-15. https://www.youtube.com/watch?v=trkY GEGT6_w
+15. https://www.youtube.com/watch?v=trkYGEGT6_w
+16. https://people.cs.umass.edu/~emery/classes/cmpsci691s-fall2004/papers/p157-ungar.pdf
