@@ -249,7 +249,7 @@ public class GcHogger {
   }
 
   public static void main(String[] args){
-    long maxForLoop = Long.MAX_VALUE;
+    long maxForLoop = 300_000;
     run(maxForLoop);
   }
 }
