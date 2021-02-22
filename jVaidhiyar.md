@@ -26,6 +26,8 @@ JvmUtility.generateHeapDump(
     dumpOnlyLiveObjects
 );
 ```
+The output would be a .hprof file generated in the destination path provided.
+It can be opened with tools like Eclipse MAT as shown [here](https://www.vogella.com/tutorials/EclipseMemoryAnalyzer/article.html).
 
 # Thread information
 To retrieve Thread information you can use the following code:
