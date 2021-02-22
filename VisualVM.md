@@ -1,5 +1,6 @@
 VisualVM is a graphical tool that displays detailed information on Java application running in the Java Virtual Machine. It can be used to troubleshoot and profile those applications [1]. <br>
 
+VisualVM can be downloaded [here](https://visualvm.github.io/).
 # Heap information
 
 To view the heap information follow these steps:
