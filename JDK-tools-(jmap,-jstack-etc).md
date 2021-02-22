@@ -10,6 +10,8 @@ The options used in the command are as follows:
 * pid: Java process ID.
 
 Other options to get heap information can be found at [2].
+The output would be a .hprof file generated in the destination path provided.
+It can be opened with tools like Eclipse MAT as shown [here](https://www.vogella.com/tutorials/EclipseMemoryAnalyzer/article.html).
 
 # Thread information
 ## jStack
