@@ -259,7 +259,7 @@ public class GcHogger {
 * Change the logic of the code, like remove unnecessary object creation.
 * Do not create unnecessary classes, like Number, as Long already has the all the functionality that Number provides.
 
-### Scenario 4 - Application crash. - Ranjan
+### Scenario 4 - Application crash.
 #### Symptoms
 * Java application/service stopped abruptly.
 #### Triage process
@@ -274,11 +274,46 @@ public class GcHogger {
 * Using jVaidhiyar
 ##### Additional approaches
 #### Problem in code
+##### Unsupported action crash [17]
 ```
+import sun.misc.Unsafe;
+import java.lang.reflect.Field;
+
+public class Crash extends Thread {
+  public static void crash() throws NoSuchFieldException, IllegalAccessException {
+    Field f = Unsafe.class.getDeclaredField("theUnsafe");
+    f.setAccessible(true);
+    Unsafe unsafe = (Unsafe) f.get(null);
+    unsafe.putAddress(0, 0);
+  }
+  public static void main(String[] args) throws NoSuchFieldException, IllegalAccessException {
+    crash();
+  }
+}
+```
+##### OutOfMemory crash
+```
+public class MemoryHogger {
+  public static String generateRandomString(int length) {
+    Random random = new Random();
+    return random.ints(65, 124)
+        .limit(length)
+        .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append)
+        .toString();
+  }
+
+  public static void main(String[] args) {
+    // Generates a memory load greater than 32_000_000 * 4 bytes ~128MB.
+    String randomString = generateRandomString(32_000_000);
+    System.out.println(randomString);
+  }
+}
 ```
 #### Remediation steps
-
-
+* Fix the code logic.
+* Add hard limits to size of inputs.
+* Add hard limits to size of outputs.
+* If hard limits aren't possible, add a soft limit after which a warning will be generated.
 
 ## Tools comparison (VM options, jStack, jMap, jVisualVM etc)
 |                |JDK (jmap, jstack etc)         |VisualVM                     |Flight Recorder              |jVaidhiyar                   |
@@ -288,8 +323,7 @@ public class GcHogger {
 |Runtime friendly|`-- is en-dash, --- is em-dash`|-- is en-dash, --- is em-dash|'Isn't this fun?'            |'Isn't this fun?'            |
 
 ## Questions?
-
-## Thank you
+Open an issue here.
 
 ## References
 1. https://blogs.oracle.com/jonthecollector/presenting-the-permanent-generation
@@ -308,3 +342,4 @@ public class GcHogger {
 14. https://www.tutorialspoint.com/operating_system/os_memory_management.htm 
 15. https://www.youtube.com/watch?v=trkYGEGT6_w
 16. https://people.cs.umass.edu/~emery/classes/cmpsci691s-fall2004/papers/p157-ungar.pdf
+17. https://stackoverflow.com/a/1378388
