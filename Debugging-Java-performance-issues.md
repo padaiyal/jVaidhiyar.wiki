@@ -170,7 +170,7 @@ public class CpuHogger{
 * Java application memory usage is higher than usual.
 * Java application memory usage is close to the maximum alloccatable heap memory (Represented by the `Xmx` VM option)
 #### Triage process
-* Using jStack
+* [Using jStack](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jmap-2)
 * Using jMap
 * Using jVisualVM
 * Using jFlightRecorder
