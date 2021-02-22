@@ -189,10 +189,8 @@ public class CpuHogger{
   * [Monitor threads that are running when the memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#thread-information).
   * [Generate a heap dump when the memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#heap-information).
 * [Using jFlightRecorder](https://github.com/padaiyal/jVaidhiyar/wiki/Flight-Recorder) - Analyze heap usage and thread info to root cause the source of high memory usage.
-* Using jVaidhiyar 
-  * Constant monitoring of [heap info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#get-jvm-memory-usage). 
-  * Constant monitoring of [thread info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar).
-  * [Generate a heap dump when the memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#generate-heap-dump).
+* Using jVaidhiyar - Constant monitoring of [heap info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#get-jvm-memory-usage) and [thread info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar) to correlate culpable threads with high memory usage.
+  * [Generate a heap dump when the memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#generate-heap-dump) to identify threads associated with large objects in memory.
 #### Trigger code
 ```
 import java.util.Random;
