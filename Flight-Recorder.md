@@ -39,4 +39,5 @@ JFR generates a .jfr file which can be opened with tools like JDK Mission Contro
 
 
 # Questions
-`Can the GC section be collapsed into the thread info section? Is there any additional GC info?`
+* Can the GC section be collapsed into the thread info section? Is there any additional GC info?
+* Since what JDK version is the flight recorder feature available?
