@@ -90,7 +90,7 @@ name: G1 Old Generation, collectionCount: 0, collectionMilliseconds:0
 name: G1 Young Generation, collectionCount: 5, collectionMilliseconds:17
 ```
 
-# Garbage collection information
+# VM options
 
 ## Code
 ```
