@@ -1,6 +1,6 @@
 # Introduction
 VM options are options/switches passed to the JVM  during the execution of a compiled class. <br>
-A list of configurable VM options can be found here:
+A list of configurable VM options for Java 8 can be found here:
 * [Windows](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/java.html#BABDJJFI)
 * [Solaris, Unix and OS X](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html#BABDJJFI)
 
