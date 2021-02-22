@@ -36,3 +36,7 @@ JFR generates a .jfr file which can be opened with tools like JDK Mission Contro
 # References
 [1] https://docs.oracle.com/javacomponents/jmc-5-4/jfr-runtime-guide/about.htm#JFRUH170 <br>
 [2] https://docs.oracle.com/javacomponents/jmc-5-4/jfr-runtime-guide/run.htm#JFRUH176
+
+
+# Questions
+`Can the GC section be collapsed into the thread info section? Is there any additional GC info?`
