@@ -5,7 +5,7 @@ A list of configurable VM options can be found here:
 * [Solaris, Unix and OS X](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html#BABDJJFI)
 
 There are 2 ways to specify the VM options: <br>
-* As arguments to the java command <br>
+* **As arguments to the java command.** <br>
   For example:
   ```
   $ java -Xmx4g TestClass
@@ -13,7 +13,7 @@ There are 2 ways to specify the VM options: <br>
   This runs the java class file called `TestClass` with an `Xmx` VM option set to `4g`. <br>
   The `Xmx` Vm option is used to configure the maximum allocatable heap memory. <br>
 
-* As a .vmoptions file
+* **As a .vmoptions file.**
   In some cases, the VM options can be found in a file with the `.vmoptions` extension the same directory as the .class or executable file.   <br>
   The required VM options can be specified in the file as follows:
   ```
