@@ -11,7 +11,7 @@ JFR can be used by adding the following VMOptions:
 The options used in the command are as follows:
 * -XX:+FlightRecorder: Enable JFR.
 * -XX:+UnlockCommercialFeatures: because the FlightRecorder is a commercial feature it has to be unlocked to run it. This flag is not needed if you are using OpenJDK (>=8).
-* -XX:StartFlightRecording=<option>=<optionValue>: It allows to configure JFR.
+* -XX:StartFlightRecording=option=optionValue: It allows to configure JFR.
     * duration: The duration that JFR will run.
     * filename: The file path to save the output [2]. <br>
 
@@ -26,7 +26,7 @@ It can be used by adding the following VMOptions:
 The options used in the command are as follows:
 * -XX:+FlightRecorder: Enable JFR.
 * -XX:+UnlockCommercialFeatures: because the FlightRecorder is a commercial feature it has to be unlocked to run it. This flag is not needed if you are using OpenJDK (>=8).
-* -XX:StartFlightRecording=<option>=<optionValue>: It allows to configure JFR.
+* -XX:StartFlightRecording=option=optionValue: It allows to configure JFR.
     * duration: The duration that JFR will run.
     * filename: The file path to save the output [2].<br>
 
