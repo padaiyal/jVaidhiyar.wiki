@@ -178,15 +178,21 @@ public class CpuHogger{
 #### Remediation steps
 * Add maximum and minimum value for numeric input.
 
-### Scenario 2 - Heap hogger thread/s. - Ranjan
+### Scenario 2 - Heap hogger thread/s.
 #### Symptoms
 * Java application memory usage is higher than usual.
-* Java application memory usage is close to the maximum alloccatable heap memory (Represented by the `Xmx` VM option)
+* Java application memory usage is close to the maximum allocatable heap memory (Represented by the `Xmx` VM option)
 #### Triage process 
 * [Using jMap](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jmap-2)
+  * Generate a heap dump when the memory usage is high.
 * Using jVisualVM
-* Using jFlightRecorder
-* [Using jVaidhiyar](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#get-jvm-memory-usage)
+  * [Monitor threads that are running when the memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#thread-information).
+  * [Generate a heap dump when the memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#heap-information).
+* [Using jFlightRecorder](https://github.com/padaiyal/jVaidhiyar/wiki/Flight-Recorder) - Analyze heap usage and thread info to root cause the source of high memory usage.
+* Using jVaidhiyar 
+  * Constant monitoring of [heap info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#get-jvm-memory-usage). 
+  * Constant monitoring of [thread info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar).
+  * [Generate a heap dump when the memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#generate-heap-dump).
 #### Trigger code
 ```
 import java.util.Random;
@@ -217,7 +223,7 @@ public class MemoryHogger {
 ### Scenario 3 - High GC activity. - Silvia
 #### Symptoms
 * Java application will have higher CPU usage as the Garbage Collector may need to work overtime to sweep unused objects from the heap.
-* Java application could crash with `java.lang.OutOfMemoryError: Java heap space` if the Garbage Collector is not able to deallocate more memory than it has to allocate.
+* Java application could crash with `java.lang.OutOfMemoryError: Java heap space` if the Garbage Collector is not able to de-allocate more memory what is needed to allocate.
 
 #### Triage process
 * [Using jStack](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jstack-1)
