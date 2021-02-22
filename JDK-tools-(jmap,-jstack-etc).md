@@ -23,5 +23,5 @@ Find the PID of the running java application and add to the following command:<b
 
 
 # References
-[1] https://docs.oracle.com/javase/7/docs/technotes/tools/share/jstack.html
+[1] https://docs.oracle.com/javase/7/docs/technotes/tools/share/jstack.html <br>
 [2] https://docs.oracle.com/javase/7/docs/technotes/tools/share/jmap.html
