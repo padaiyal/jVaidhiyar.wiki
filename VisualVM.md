@@ -3,7 +3,7 @@ VisualVM is a graphical tool that displays detailed information on Java applicat
 VisualVM can be downloaded [here](https://visualvm.github.io/).
 # Heap information
 
-To view the heap information follow these steps:
+To generate a heap dump follow these steps:
 1. Open VisualVM.
 2. Select the Java application the right panel.
 4. Check the Memory checkbox in the top-right corner to view the current state of the heap.
