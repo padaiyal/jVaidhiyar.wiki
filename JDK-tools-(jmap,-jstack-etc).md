@@ -170,5 +170,5 @@ JNI global refs: 16, weak refs: 0
 
 ```
 # References
-[1] https://docs.oracle.com/javase/7/docs/technotes/tools/share/jstack.html
+[1] https://docs.oracle.com/javase/7/docs/technotes/tools/share/jstack.html <br>
 [2] https://docs.oracle.com/javase/7/docs/technotes/tools/share/jmap.html
