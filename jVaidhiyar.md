@@ -1,5 +1,31 @@
-# Heap information
+# Memory information
+## Get JVM memory usage
+### Code
+```
+// Get the heap or non heap memory info.
+ExtendedMemoryUsage extendedMemoryUsage = JvmUtility.getHeapMemoryUsage(); // Or JvmUtility.getNonHeapMemoryUsage()
+double memoryUsagePercentage = extendedMemoryUsage.getMemoryUsagePercentage();
+long initMemoryInBytes = extendedMemoryUsage.getInit();
+long committedMemoryInBytes = extendedMemoryUsage.getCommitted();
+long maxMemoryInBytes = extendedMemoryUsage.getMax();
+```
+### Sample output
+```
+```
 
+
+## Generate heap dump
+```
+// Generate a heap dump.
+Path destinationDirectory = ...;
+String heapDumpFileName = "heapDump.hprof";
+boolean dumpOnlyLiveObjects = false;
+JvmUtility.generateHeapDump(
+    destinationDirectory,
+    heapDumpFileName,
+    dumpOnlyLiveObjects
+);
+```
 
 # Thread information
 To retrieve Thread information you can use the following code:
