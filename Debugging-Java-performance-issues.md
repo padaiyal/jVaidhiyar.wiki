@@ -182,12 +182,11 @@ public class CpuHogger{
 #### Symptoms
 * Java application memory usage is higher than usual.
 * Java application memory usage is close to the maximum alloccatable heap memory (Represented by the `Xmx` VM option)
-#### Triage process
+#### Triage process 
 * [Using jMap](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jmap-2)
 * Using jVisualVM
 * Using jFlightRecorder
-* Using jVaidhiyar
-### Additional approaches
+* [Using jVaidhiyar](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#get-jvm-memory-usage)
 #### Trigger code
 ```
 import java.util.Random;
@@ -276,14 +275,7 @@ public class GcHogger {
 * Java application/service stopped abruptly.
 #### Triage process
 * Using crash logs
-* Using VM Options
-* Using OS logs
-* Using jStack
-* Using jMap
-* Using jVisualVM
-* Using jFlightRecorder
-* Using VM options
-* Using jVaidhiyar
+* [Using jVaidhiyar](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#vm-options) - Check for memory, thread CPU usage, VM options and GC activity over time.
 ##### Additional approaches
 #### Problem in code
 ##### Unsupported action crash [17]
