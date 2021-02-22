@@ -1,6 +1,5 @@
 # Heap information
-## Generate a heap dump 
-### jmap [2]
+## jmap [2]
 jmap is a tool to print and export information on the JVM memory.
 ```
 $ jmap -dump:live,file=<DESTINATION_FILEPATH> <JAVA_PROCESS_ID>
@@ -10,6 +9,7 @@ The options used in the command are as follows:
 * file: The destination heap dump file.
 * pid: Java process ID.
 
+Other options to get heap information can be found at [2].
 
 # Thread information
 ## jStack
