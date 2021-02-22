@@ -46,92 +46,105 @@ We will go through heap dumps, thread dumps, process crash logs etc
 * Developers who are familiar with Java. 
 * Developers who would like to know more about triaging performance issues in java applications.
 
-## JVM memory layout - Silvia
-Java Virtual Machine or JVM is responsible for translating Java bytecode into native machine code and executing it. JVM is formed by three main components: ClassLoader, Runtime Data Area and the Execution Engine. The Class loader is responsible for loading the Java Classes into JVM. The Runtime Data Area stores all the data that will be used during the execution of the program. And finally, the Execution Engine deals mainly with running the application. In this article, we will focus on the Runtime Data Area or JVM Memory. The JVM memory has five sections that store different data: Method Area, Heap Area, Stack Memory, PC Register, Native Method Stack [[9]](https://www.artima.com/insidejvm/ed2/jvm.html).
+## JVM memory layout [[9]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references)
+Java Virtual Machine or JVM is responsible for translating Java bytecode into native machine code and executing it. JVM is formed by three main components: ClassLoader, Runtime Data Area and the Execution Engine. The Class loader is responsible for loading the Java Classes into JVM. The Runtime Data Area stores all the data that will be used during the execution of the program. And finally, the Execution Engine deals mainly with running the application. In this article, we will focus on the Runtime Data Area or JVM Memory. The JVM memory has five sections that store different data: Method Area, Heap Area, Stack Memory, PC Register, Native Method Stack.
 
 ![JVM structure](https://user-images.githubusercontent.com/24996365/108635626-4e02a780-744e-11eb-972e-eaf856b58699.jpg)
 
-### Program Counter (PC) Register
-It is used to store the address of the instruction being executed. Each JVM thread has its own PC Register. This section of the JVM memory does not contain any references to native methods. Instead, those are located in the Native Method Stacks [[3]](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html).
+### Program Counter (PC) Register [[3]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references)
+It is used to store the address of the instruction being executed. Each JVM thread has its own PC Register. This section of the JVM memory does not contain any references to native methods. Instead, those are located in the Native Method Stacks.
 
 ### Stack Memory
-When a new thread is created, a new Stack is created for that specific thread, meaning that no threads can share the same stack. It acts like a last-in-first-out (LIFO). When a new method is called, a new stack frame is pushed onto the stack, and the JVM performs the defined operations. Once the function terminates, the stack frame is popped. The stack frame has three main parts: local variables, operand stack, and frame data [[9]](https://www.artima.com/insidejvm/ed2/jvm.html).
+When a new thread is created, a new Stack is created for that specific thread, meaning that no threads can share the same stack. It acts like a last-in-first-out (LIFO). When a new method is called, a new stack frame is pushed onto the stack, and the JVM performs the defined operations. Once the function terminates, the stack frame is popped. The stack frame has three main parts: local variables, operand stack, and frame data.
 
-Local variables are stored as an array whose size is determined at compile time. The data type determines the size of each entry in the collection. Values of type' int,' 'float,' 'reference' and 'returnAddress' are stored as one entry. In the case of 'byte,' 'short,' 'char' and 'boolean' are first converted to 'int' and then loaded into the array. On the other hand, values of type 'long' and 'double' occupy two entries. All objects are not stored as a reference to their address in the heap [[9]](https://www.artima.com/insidejvm/ed2/jvm.html).
+Local variables are stored as an array whose size is determined at compile time. The data type determines the size of each entry in the collection. Values of type' int,' 'float,' 'reference' and 'returnAddress' are stored as one entry. In the case of 'byte,' 'short,' 'char' and 'boolean' are first converted to 'int' and then loaded into the array. On the other hand, values of type 'long' and 'double' occupy two entries. All objects are not stored as a reference to their address in the heap.
 
-The operand stack is a frame that contains a last-in-first-out (LIFO) stack. It is used as a workspace that stores intermediate operations. If a value is pushed into the operand stack, that value can be popped and used [[9]](https://www.artima.com/insidejvm/ed2/jvm.html). 
+The operand stack is a frame that contains a last-in-first-out (LIFO) stack. It is used as a workspace that stores intermediate operations. If a value is pushed into the operand stack, that value can be popped and used. 
 
-The frame data contains symbolic references to the constant pool and the Exception table [[9]](https://www.artima.com/insidejvm/ed2/jvm.html). The exception stores the information for each exception that the application throws, its type, a range that specifies lines where the program can throw an error, and the target (line) that can handle the exception.
+The frame data contains symbolic references to the constant pool and the Exception table [[9]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). The exception table stores the information for each exception that the application throws, its type, a range that specifies lines where the program can throw an error, and the target (line) that can handle the exception [[18]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references).
 
-### Native Method Stacks
-Stores Native method data. Native methods are methods that are written in a language other than Java, like C or C++. When a thread calls a Java method, it uses the Java stack, but if it invokes a native method, it uses the Native Method Stacks. The stacks behave differently depending on the language used. If the native method uses a C-linkage model, then C stacks are used [[9]](https://www.artima.com/insidejvm/ed2/jvm.html).
+### Native Method Stacks [[9]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references)
+Stores Native method data. Native methods are methods that are written in a language other than Java, like C or C++. When a thread calls a Java method, it uses the Java stack, but if it invokes a native method, it uses the Native Method Stacks. The stacks behave differently depending on the language used. If the native method uses a C-linkage model, then C stacks are used.
 
 ### Method Area
-This part of the JVM memory area stores all the class-level data (field types, modifiers, method code, etc.). It is created once the JVM starts and can be configured to be of dynamic or fixed size. It is shared by the same thread and stored in the heap [[3]](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html). For each loaded Class, the JVM stores the following information:
+This part of the JVM memory area stores all the class-level data (field types, modifiers, method code, etc.). It is created once the JVM starts and can be configured to be of dynamic or fixed size. It is shared by the same thread and stored in the heap [[3]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). For each loaded Class, the JVM stores the following information:
 * The constant pool is an ordered set of constants used by the Class. A table represents it with three columns. The first column stores an index, the second column contains the type (e.g. Integer, Class, Utf8, MethodRef, FieldRef, etc.), and the third includes the value (String or numeric literal, or a reference).
 * Class field information including name, type, modifiers.
 * Method information including the method's name, return type, the number of parameters and their types, and the modifiers.
-* Class variables
+* Class variables [[9]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references)
 
 ### Heap 
-It stores all the objects and instance variables. Unlike other parts of the memory, it is shared by the JVM threads of the same application. If a Class instance is changed by one thread, the change is viewed across the remaining threads. The size of the heap can be expanded or shrunk depending on the requirements of the computation. The garbage collector or GC generally works in this section by clearing unused objects [[3]](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html).
+It stores all the objects and instance variables. Unlike other parts of the memory, it is shared by the JVM threads of the same application. If a Class instance is changed by one thread, the change is viewed across the remaining threads. The size of the heap can be expanded or shrunk depending on the requirements of the computation. The garbage collector or GC generally works in this section by clearing unused objects [[3]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references).
 
 ![Heap layout](https://user-images.githubusercontent.com/24996365/108635625-4d6a1100-744e-11eb-8496-6cd0d847291b.PNG)
 
 In Oracle Hotspot VM and OpenJDK VM, the heap is divided into three sections:
-* **Young generation**: This is where the newly created objects are stored. It is divided into three other sections Eden, Survivor 0, and Survivor 1. Eden is the largest region, and it is where all newly created objects are stored.  The survivor space stores objects that survived the garbage collection in the Eden region.
+* **Young generation**: This is where the newly created objects are stored. It is divided into three other sections:
+     * Eden: is the largest region, and it is where all newly created objects are stored. 
+     ** Survivor spaces: There are two survivor spaces. They store objects that survived the garbage collection in the Eden region. One of the survivor spaces is always empty. During each GC cycle all the surviving objects from the young generation are moved into the empty survivor space [[10]] (https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). 
 * **Old generation**: This is where objects which have survived several garbage collection cycles are stored.
-* **Permanent generation (<= JDK7) and metaspace (>=JDK8)**: This is where class information is stored. It is equal to the Method Area [[1]](https://blogs.oracle.com/jonthecollector/presenting-the-permanent-generation). The main difference between permanent generation and metaspace is that permanent generation had a maximum fixed size which caused an `OutOfMemoryError`. So it was replaced with metaspace which can be resized during runtime [[10]]( https://www.baeldung.com/java-permgen-metaspace).
+* **Permanent generation (<= JDK7) and metaspace (>=JDK8)**: This is where class information is stored. It is equal to the Method Area [[1]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). The main difference between permanent generation and metaspace is that permanent generation had a maximum fixed size which caused an `OutOfMemoryError`. So it was replaced with metaspace which can be resized during runtime [[10]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references).
 
-Every time an object survives a GC iteration, the object has aged and based on its age, GC moves them up or promotes them to the next region or generation. From Eden, it moves to Survivor 0, from Survivor 0, it moves up to Survivor 1, and from Survivor 1, the object can be transferred to the Old generation where it will remain until it is no longer referenced. Dividing the heap into generations comes from Ungar's statement: "Most objects die young" [[16]](https://people.cs.umass.edu/~emery/classes/cmpsci691s-fall2004/papers/p157-ungar.pdf). Therefore, having a section in the heap where most of the objects will need to be deallocated improves the GC's performance as it won't need to look into the entire heap to find objects to deallocate.
-
+Every time an object survives a GC iteration, the object has aged and based on its age, GC moves them up or promotes them to the next region or generation. From Eden, it moves to one of the survivor spaces, and from the survivor spaces the object can be transferred to the Old generation where it will remain until it is no longer referenced. The  Dividing the heap into generations comes from Ungar's statement: "Most objects die young" [[16]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). Therefore, having a section in the heap where most of the objects will need to be deallocated improves the GC's performance as it won't need to look into the entire heap to find objects to deallocate.
 
 ## Garbage Collection
 
-The Garbage Collection is an automatic process whose main task is to free up the memory used by objects no longer used by an application. It also may move the instance to reduce heap fragmentation. Heap fragmentation occurs when the GC deallocates non-contiguous memory within the heap, which means free memory "sprinkled" around. Heap fragmentation prevents some objects from being allocated even though there is enough total space to store them. That is because there is not enough contiguous memory to hold the new instance. Preventing GC is done by compacting the used memory. Compacting is triggered differently depending on the GC running in the JVM. Some GC compresses the used memory after every garbage collection, but others compact whenever is needed [[12]](http://ommolketab.ir/aaf-lib/dzdtg33tuzo4y4bd35xg2hmfg3hknl.pdf). 
+The Garbage Collection is an automatic process which main task is to free up the memory used by objects no longer used by an application. It also may move the instance to reduce heap fragmentation. **Heap fragmentation** occurs when the GC deallocates non-contiguous memory within the heap, which means free memory "sprinkled" around. Heap fragmentation prevents some objects from being allocated even though there is enough total space to store them. That is because there is not enough contiguous memory to hold the new instance. Preventing GC is done by compacting the used memory. Compacting is triggered differently depending on the GC running in the JVM. Some GC compresses the used memory after every garbage collection, but others compact whenever is needed [[12]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). 
 
 ![Memory Fragmentation](https://user-images.githubusercontent.com/24996365/108644382-bbc5c800-747c-11eb-8fea-1522b7985a57.jpg)
 
-In general, every GC first identifies all the objects that are still referenced and get rid of those that are not. In the identification step or "marking," the GC algorithm starts from the GC roots (e.g. local variables or input parameters of the method being executed, static fields of local variables, etc.) and then traverse all the referenced objects from the GC roots (similar to a graph). The objects that the GC finds as referenced are marked as alive. Depending on the algorithm used, the marking can be stored within the object as a mark bit, or it can be stored in a MarkBitMap [[8]](https://shipilev.net/jvm/diy-gc/). When the marking phase is triggered, a **Stop-the-World** pause or event is triggered. Stop-the World pause occurs when the GC freezes all the running Java applications in the JVM so the GC can perform its tasks. The length of this pause depends on the GC algorithm. A longer delay decreases the algorithm's overall performance and increases its latency, so it is essential to reduce the wait time as much as possible. A way to minimize the Stop-the-World pause is by using Concurrency, which performs some GC tasks while the application threads are running. 
+In general, every GC triggers a **stop-the-world** pause. Stop-the World pause occurs when the GC freezes all the running Java applications in the JVM so the GC can perform its tasks. The length of this pause depends on the GC algorithm. A longer delay decreases the algorithm's overall performance and increases its latency, so it is essential to reduce the wait time as much as possible. A way to minimize the Stop-the-World pause is by using Concurrency, which performs some GC tasks while the application threads are running. 
 
-Once the GC has marked all the referenced objects, it removes the non-marked items from the heap. The approaches vary by GC, but there are common ways they handle the unreferenced data. **Mark and sweep** is the simplest way. After marking the object, it deletes them from memory. Its main disadvantage is that it causes heap fragmentation. Another technique is **Mark-sweep-compact**, which solves the issue of heap fragmentation but compacting used memory together. A downside of this is an increase in Stop-the-World pause length and thus the Java application latency. Additionally, **Mark and copy** can be used to reduce the delay. Mark and copy work by marking and copying the live objects into another section of the heap. Because the GC can do copying and marking simultaneously, it reduces the Stop-the-world pause, but it requires more heap memory [[6]](https://plumbr.io/handbook/garbage-collection-algorithms). 
+GC has two general steps that it follows to free up unnecessary memory:
+* **Marking**: In this phase the GC algorithm identifies all the reachable objects starting from the GC (e.g. local variables, input parameters of the method being executed, static fields, etc.). It traverses all the referenced objects and mark them as "live". Depending on the algorithm used, the marking can be stored within the object as a mark bit, or it can be stored in a MarkBitMap [[8]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references)
 
-As mentioned previously, the heap is divided into three sections: The young generation, old generation and permanent generation/metaspace. When the GC is executed in the Young generation, it is called minor GC. This is done more frequently than the major GC, which occurs in the old generation and permanent generation/metaspace. Minor GC is always triggered when Eden is almost full. When Eden is filled, it performs Mark and Copy of live objects from Eden to the Survivor 0 region, causing a Stop-the-World pause. Major GCs, like Minor GCs, cause a Stop-the-World event, but unlike Minor GCs, there is no "moving up" or promotions to another region. Minor GCs trigger major GCs. [[5]](https://plumbr.io/blog/garbage-collection/minor-gc-vs-major-gc-vs-full-gc). It is important to mention that there exist situations in which objects inside the Old generation reference an object inside Eden. The GC deals with this scenario by using remembered sets that keep track of incoming pointers to Eden. Each region in the heap stores a remembered set. A card table is a type of remembered set, an array of bytes with each element or "card" pointing to an address in the heap. [[2]](https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/g1_gc.html)
+* **Collecting**: Once marking is done, the GC needs to collect the garbage objects. The approaches vary by GC, but there are three ways they handle the unreferenced data:
+    * **Mark and sweep** is the simplest way. After marking the object, it deletes them from memory. Its main disadvantage is that it causes heap fragmentation. 
+    * **Mark-sweep-compact**, which solves the issue of heap fragmentation but compacting used memory together. A downside of this is an increase in Stop-the-World pause length and thus the Java application latency. 
+    * **Mark and copy** can be used to reduce the delay. Mark and copy work by marking and copying the live objects into another section of the heap. Because the GC can do copying and marking simultaneously, it reduces the Stop-the-world pause, but it requires more heap memory [[6]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). 
+
+A garbage collector can be named differently depending on the location of the heap it processes:
+* **Minor GC**: it occurs in the young generation. It is triggered when Eden region is almost full. It generates a stop-the-world pause so the GC can mark and copy the referenced objects from Eden to one of the survivor spaces.
+* **Major GC**: it occurs in the old generation. It is triggered when the old generation/permanent generation is full, but can also be started by a minor GC [[5]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). It may also generate a stop-the-world pause but the length will depend on the GC algorithm implemented.
+
+It is important to mention that there exist situations in which objects inside the Old generation reference an object inside Eden. The GC deals with this scenario by using remembered sets that keep track of incoming pointers to Eden. Each region in the heap stores a remembered set. A card table is a type of remembered set, an array of bytes with each element or "card" pointing to an address in the heap. [[2]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references)
+
 ### Garbage Collector Algorithms
 The following lists show some of the most popular Garbage Collector Algorithms used:
 
-#### Serial Garbage Collector 
-It is one of the simplest GCs. It is a single-threaded GC, and it will trigger the Stop-the-World event when it processes the heap. In young generations, it uses mark and copy, and in old generations, it uses mark-sweep-compact. It is useful for single-processor systems, like Docker containers and virtual machines [[12]](http://ommolketab.ir/aaf-lib/dzdtg33tuzo4y4bd35xg2hmfg3hknl.pdf). Add the VM option `-XX:+UseSerialGC` to use this GC.
+#### Serial Garbage Collector [[12]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references)
+It is one of the simplest GCs. It is a single-threaded GC, and it will trigger the Stop-the-World event when it processes the heap. In young generations, it uses mark and copy, and in old generations, it uses mark-sweep-compact. It is useful for single-processor systems, like Docker containers and virtual machines. Add the VM option `-XX:+UseSerialGC` to use this GC .
 
-#### Parallel Garbage Collector 
-It is also known as throughput GC is a multithreaded GC, and like the Serial GC, it also triggers a Stop-the-World event when it processes the heap. During minor GC, it marks and copies the referenced objects from one region to another. In Major GC, it uses mark-sweep-compact with multiple threads. It reduces stop-the-world pauses compared to Serial GC, though there is no guarantee that the pauses will be very short compared to the algorithms described below [[12]](http://ommolketab.ir/aaf-lib/dzdtg33tuzo4y4bd35xg2hmfg3hknl.pdf). Add the VM option `-XX:+UseParallelGC` to use this GC.
+#### Parallel Garbage Collector [[12]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references)
+It is also known as throughput GC is a multithreaded GC, and like the Serial GC, it also triggers a Stop-the-World event when it processes the heap. During minor GC, it marks and copies the referenced objects from one region to another. In Major GC, it uses mark-sweep-compact with multiple threads. It reduces stop-the-world pauses compared to Serial GC, though there is no guarantee that the pauses will be very short compared to the algorithms described below. Add the VM option `-XX:+UseParallelGC` to use this GC.
 
 #### Concurrent Mark Sweep (CMS) Garbage Collector 
-It is a concurrent multithreaded GC. It uses Mark and Copy in the Young generation and Mark and Sweep in the Old generation. A major flaw of this algorithm is that when the Old generation is fragmented, it needs to trigger a stop-the-world event to compact the Old generation region, defeating the purpose of concurrent mark and sweep [[7]](https://plumbr.io/handbook/garbage-collection-algorithms-implementations).
+It is a concurrent multithreaded GC. It uses Mark and Copy in the Young generation and Mark and Sweep in the Old generation. A major flaw of this algorithm is that when the Old generation is fragmented, it needs to trigger a stop-the-world event to compact the Old generation region, defeating the purpose of concurrent mark and sweep [[12]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references).
+
 Concurrent mark and sweep have six phases:
 1. **Initial Mark**: One of the stop-the-world events. During this phase, the GC identifies the objects referenced from the young generation and the GC roots, which are objects that are being referenced by local variables of the currently running method or also static fields.
 2. **Concurrent Mark**: During this phase, the algorithm finds all the referenced objects in the young generation, starting from the objects identified in the previous step.
 3. **Concurrent Preclean**: Whenever the references (unreferenced, referenced by another object, new object,  etc.) were modified by the application, the JVM  mark that area of the heap or "card" as dirty, which lets the GC know that it has to rescan the object and clean the "card." A card can be referenced as dirty if it has a modified bit in the remembered set.
 4. **Concurrent Abortable Preclean**: The algorithm continues doing the same thing as the previous phase until an abortion condition, like a specific number of iterations or elapsed time,  has been met. The main objective of this phase is to take as much of the work from the next stage.
 5. **Final Remark**: One of the stop-the-world events. Since the previous phases were concurrent, the GC may not have detected some changes, so it tries to identify the remaining referenced objects. It usually runs when the young generation is as empty as possible.
-6. **Concurrent Sweep**: Removes unused objects from the heap.
+6. **Concurrent Sweep**: Removes unused objects from the heap[[7]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references).
 
-CMS has been deprecated since JDK 11 and replaced by G1 as the default GC in OpenJDK JVM and HotspotVM. Its main advantage is that it improves latency, but it has worse throughput than Parallel GC with CPU-bound applications [[12]](http://ommolketab.ir/aaf-lib/dzdtg33tuzo4y4bd35xg2hmfg3hknl.pdf).
+CMS has been deprecated since JDK 11 and replaced by G1 as the default GC in OpenJDK JVM and HotspotVM. Its main advantage is that it improves latency, but it has worse throughput than Parallel GC with CPU-bound applications .
 
-Add the VM option `-XX:+UseParNewGC` to use this GC.
+Add the VM option `-XX:+UseParNewGC` to use this GC [[12]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references).
 
 #### G1 or Garbage First Garbage Collector
-It is a concurrent multithreaded GC. It is the default collector since JDK 11 replacing CMS, but it has been available since JDK 8. It divides the heap into sections of the same size but maintains the generational concept without a contiguous generation. It makes use of semi concurrent marking, which has five phases:
+It is a concurrent multithreaded GC. It is the default collector since JDK 11 replacing CMS, but it has been available since JDK 8 [[12]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). It divides the heap into sections of the same size but maintains the generational concept without a contiguous generation. It makes use of semi concurrent marking, which has five phases:
 
 1. **Initial mark phase**: This is a stop-the-world event, where it identifies the root objects. The young garbage collection trigger this phase.
 2. **Root region scanning phase**: Scans survivor regions from the initial mark to references to old generation objects. This step runs concurrently, but the young garbage collector can terminate with its stop-the-world event.
 Concurrent marking: Tries to identify the reachable objects in the heap. This phase runs concurrently.
 3. **Remark phase**:  Final identification of the reachable objects. It is a stop-the-world event.
-4. **Cleanup phase**:  This is a partial stop-the-world event. It freezes the running java thread applications when it identifies free regions and regions with garbage objects. This phase runs concurrently after identifying the free regions and adding them to the free list (list to keep track of the areas in memory that are free) [[13]](https://www.oracle.com/technical-resources/articles/java/g1gc.html).
+4. **Cleanup phase**:  This is a partial stop-the-world event. It freezes the running java thread applications when it identifies free regions and regions with garbage objects. This phase runs concurrently after identifying the free regions and adding them to the free list (list to keep track of the areas in memory that are free) [[13]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references).
 
-In young generation regions, it marks the referenced objects concurrently. It moves them up to the survivor space or the old generation by copying them from one region to another (with stop-the-world event) [[7]](https://plumbr.io/handbook/garbage-collection-algorithms-implementations). Unlike the previously described GCs, it does not have a full major GC, which is garbage collection on only the old generation but has mixed garbage collection. The mixed garbage collection, triggered after the marking phase, will collect the young generation and a certain number of old regions. It has a default value of 8, but you use the flag `-XX:G1MixedGCCountTarget` to change its value. The chosen regions will be collected based on priority [[13]](https://www.oracle.com/technical-resources/articles/java/g1gc.html). A section with a higher number of unreferenced data has a higher priority than another area with less garbage, and that is why it is called Garbage First [[15]](https://www.youtube.com/watch?v=trkYGEGT6_w). Remembered sets are very useful in this situation where there are more regions to monitor. Due to the importance of reducing the stop-the-world event's length, G1 sets its maximum pause time to 200 ms, but this value can be modified by adding `-XX:MaxGCPauseMillis=<newPauseLength>.`
+In young generation regions, it marks the referenced objects concurrently. It moves them up to the survivor space or the old generation by copying them from one region to another (with stop-the-world event) [[7]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). Unlike the previously described GCs, it does not have a full major GC, which is garbage collection on only the old generation but has mixed garbage collection. The mixed garbage collection, triggered after the marking phase, will collect the young generation and a certain number of old regions. It has a default value of 8, but you use the flag `-XX:G1MixedGCCountTarget` to change its value. The chosen regions will be collected based on priority [[13]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). A section with a higher number of unreferenced data has a higher priority than another area with less garbage, and that is why it is called Garbage First [[15]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). Remembered sets are very useful in this situation where there are more regions to monitor. Due to the importance of reducing the stop-the-world event's length, G1 sets its maximum pause time to 200 ms, but this value can be modified by adding `-XX:MaxGCPauseMillis=<newPauseLength>`
 
-Add the VM option `-XX:+UseG1GC` to use this GC.
+Add the VM option `-XX:+UseG1GC` to use this GC [[13]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references).
 
 ## Not so perfect application
 
@@ -325,20 +338,21 @@ public class MemoryHogger {
 Open an issue here.
 
 ## References
-1. https://blogs.oracle.com/jonthecollector/presenting-the-permanent-generation
-2. https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/g1_gc.html
-3. https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html
-4. https://javarevisited.blogspot.com/2011/05/java-heap-space-memory-size-jvm.html#axzz6n8UE3K7y 
-5. https://plumbr.io/blog/garbage-collection/minor-gc-vs-major-gc-vs-full-gc
-6. https://plumbr.io/handbook/garbage-collection-algorithms
-7. https://plumbr.io/handbook/garbage-collection-algorithms-implementations
-8. https://shipilev.net/jvm/diy-gc/
-9. https://www.artima.com/insidejvm/ed2/jvm.html
-10. https://www.baeldung.com/java-permgen-metaspace
-11. https://www.geeksforgeeks.org/jvm-works-jvm-architecture/
-12. http://ommolketab.ir/aaf-lib/dzdtg33tuzo4y4bd35xg2hmfg3hknl.pdf
-13. https://www.oracle.com/technical-resources/articles/java/g1gc.html
-14. https://www.tutorialspoint.com/operating_system/os_memory_management.htm 
-15. https://www.youtube.com/watch?v=trkYGEGT6_w
-16. https://people.cs.umass.edu/~emery/classes/cmpsci691s-fall2004/papers/p157-ungar.pdf
-17. https://stackoverflow.com/a/1378388
+[1] https://blogs.oracle.com/jonthecollector/presenting-the-permanent-generation <br>
+[2] https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/g1_gc.html <br>
+[3] https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html <br>
+[4] https://javarevisited.blogspot.com/2011/05/java-heap-space-memory-size-jvm.html#axzz6n8UE3K7y <br>
+[5] https://plumbr.io/blog/garbage-collection/minor-gc-vs-major-gc-vs-full-gc <br>
+[6] https://plumbr.io/handbook/garbage-collection-algorithms <br>
+[7] https://plumbr.io/handbook/garbage-collection-algorithms-implementations <br>
+[8] https://shipilev.net/jvm/diy-gc/ <br>
+[9] https://www.artima.com/insidejvm/ed2/jvm.html <br>
+[10] https://plumbr.io/handbook/garbage-collection-in-java <br>
+[11] https://www.geeksforgeeks.org/jvm-works-jvm-architecture/ <br>
+[12] http://ommolketab.ir/aaf-lib/dzdtg33tuzo4y4bd35xg2hmfg3hknl.pdf <br>
+[13] https://www.oracle.com/technical-resources/articles/java/g1gc.html <br>
+[14] https://www.tutorialspoint.com/operating_system/os_memory_management.htm <br>
+[15] https://www.youtube.com/watch?v=trkYGEGT6_w <br>
+[16] https://people.cs.umass.edu/~emery/classes/cmpsci691s-fall2004/papers/p157-ungar.pdf <br>
+[17] https://stackoverflow.com/a/1378388 <br>
+[18] https://www.overops.com/blog/the-surprising-truth-of-java-exceptions-what-is-really-going-on-under-the-hood/ <br>
