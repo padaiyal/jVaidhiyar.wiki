@@ -1,6 +1,7 @@
 # Heap information
 ## jmap [2]
-jmap is a tool to print and export information on the JVM memory.
+jmap is a tool to print and export information on the JVM memory. <br>
+This is a tool that's included with the Oracle and Open JDK distributions. <br>
 It can be used to generate a heap dump as follows:
 ```
 $ jmap -dump:live,file=<DESTINATION_FILEPATH> <JAVA_PROCESS_ID>
@@ -18,6 +19,7 @@ It can be opened with tools like Eclipse Memory Analyzer Tool (MAT) as shown [he
 # Thread information
 ## jStack [1]
 jStack is a command-line tool that displays stack traces of Java threads for a specific process. It can be used for debugging JVM threads and detect deadlocks. If you are using Windows OS, jStack will not work if `dbgeng.dll` (Debugging tools for Windows) is not installed and 'PATH' environment variable doesn't point to the location of `jvm.dll`.<br>
+This is a tool that's included with the Oracle and Open JDK distributions. <br>
 
 jStack can be used to get thread information with the following command:<br>
 ```jstack -l <PID>```<br>
