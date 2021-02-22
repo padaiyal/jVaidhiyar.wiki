@@ -50,98 +50,7 @@ _java_thread_list=0x00007f020c001e80, length=12, elements={
 
    Locked ownable synchronizers:
 	- None
-
-"Finalizer" #3 daemon prio=8 os_prio=0 cpu=0.21ms elapsed=171.18s allocated=0B defined_classes=0 tid=0x00007f0278308000 nid=0x36ddf in Object.wait()  [0x00007f0241d7a000]
-   java.lang.Thread.State: WAITING (on object monitor)
-	at java.lang.Object.wait(java.base@14.0.2/Native Method)
-	- waiting on <0x00000006a15027f0> (a java.lang.ref.ReferenceQueue$Lock)
-	at java.lang.ref.ReferenceQueue.remove(java.base@14.0.2/ReferenceQueue.java:155)
-	- locked <0x00000006a15027f0> (a java.lang.ref.ReferenceQueue$Lock)
-	at java.lang.ref.ReferenceQueue.remove(java.base@14.0.2/ReferenceQueue.java:176)
-	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@14.0.2/Finalizer.java:170)
-
-   Locked ownable synchronizers:
-	- None
-
-"Signal Dispatcher" #4 daemon prio=9 os_prio=0 cpu=0.35ms elapsed=171.18s allocated=528B defined_classes=0 tid=0x00007f027830e000 nid=0x36de0 runnable  [0x0000000000000000]
-   java.lang.Thread.State: RUNNABLE
-
-   Locked ownable synchronizers:
-	- None
-
-"Service Thread" #5 daemon prio=9 os_prio=0 cpu=0.16ms elapsed=171.18s allocated=0B defined_classes=0 tid=0x00007f0278310000 nid=0x36de1 runnable  [0x0000000000000000]
-   java.lang.Thread.State: RUNNABLE
-
-   Locked ownable synchronizers:
-	- None
-
-"C2 CompilerThread0" #6 daemon prio=9 os_prio=0 cpu=32.63ms elapsed=171.16s allocated=0B defined_classes=0 tid=0x00007f0278312000 nid=0x36de2 waiting on condition  [0x0000000000000000]
-   java.lang.Thread.State: RUNNABLE
-   No compile task
-
-   Locked ownable synchronizers:
-	- None
-
-"C1 CompilerThread0" #9 daemon prio=9 os_prio=0 cpu=49.20ms elapsed=171.16s allocated=112B defined_classes=0 tid=0x00007f0278314000 nid=0x36de3 waiting on condition  [0x0000000000000000]
-   java.lang.Thread.State: RUNNABLE
-   No compile task
-
-   Locked ownable synchronizers:
-	- None
-
-"Sweeper thread" #10 daemon prio=9 os_prio=0 cpu=1.23ms elapsed=171.16s allocated=0B defined_classes=0 tid=0x00007f0278316000 nid=0x36de4 runnable  [0x0000000000000000]
-   java.lang.Thread.State: RUNNABLE
-
-   Locked ownable synchronizers:
-	- None
-
-"Common-Cleaner" #11 daemon prio=8 os_prio=0 cpu=0.31ms elapsed=171.14s allocated=0B defined_classes=0 tid=0x00007f0278343800 nid=0x36de5 in Object.wait()  [0x00007f0241204000]
-   java.lang.Thread.State: TIMED_WAITING (on object monitor)
-	at java.lang.Object.wait(java.base@14.0.2/Native Method)
-	- waiting on <0x00000006a15440e8> (a java.lang.ref.ReferenceQueue$Lock)
-	at java.lang.ref.ReferenceQueue.remove(java.base@14.0.2/ReferenceQueue.java:155)
-	- locked <0x00000006a15440e8> (a java.lang.ref.ReferenceQueue$Lock)
-	at jdk.internal.ref.CleanerImpl.run(java.base@14.0.2/CleanerImpl.java:148)
-	at java.lang.Thread.run(java.base@14.0.2/Thread.java:832)
-	at jdk.internal.misc.InnocuousThread.run(java.base@14.0.2/InnocuousThread.java:134)
-
-   Locked ownable synchronizers:
-	- None
-
-"Monitor Ctrl-Break" #12 daemon prio=5 os_prio=0 cpu=15.29ms elapsed=171.07s allocated=114K defined_classes=56 tid=0x00007f02783b0800 nid=0x36de9 runnable  [0x00007f0240bda000]
-   java.lang.Thread.State: RUNNABLE
-	at sun.nio.ch.SocketDispatcher.read0(java.base@14.0.2/Native Method)
-	at sun.nio.ch.SocketDispatcher.read(java.base@14.0.2/SocketDispatcher.java:47)
-	at sun.nio.ch.NioSocketImpl.tryRead(java.base@14.0.2/NioSocketImpl.java:261)
-	at sun.nio.ch.NioSocketImpl.implRead(java.base@14.0.2/NioSocketImpl.java:312)
-	at sun.nio.ch.NioSocketImpl.read(java.base@14.0.2/NioSocketImpl.java:350)
-	at sun.nio.ch.NioSocketImpl$1.read(java.base@14.0.2/NioSocketImpl.java:803)
-	at java.net.Socket$SocketInputStream.read(java.base@14.0.2/Socket.java:982)
-	at sun.nio.cs.StreamDecoder.readBytes(java.base@14.0.2/StreamDecoder.java:297)
-	at sun.nio.cs.StreamDecoder.implRead(java.base@14.0.2/StreamDecoder.java:339)
-	at sun.nio.cs.StreamDecoder.read(java.base@14.0.2/StreamDecoder.java:188)
-	- locked <0x00000006a1301880> (a java.io.InputStreamReader)
-	at java.io.InputStreamReader.read(java.base@14.0.2/InputStreamReader.java:181)
-	at java.io.BufferedReader.fill(java.base@14.0.2/BufferedReader.java:161)
-	at java.io.BufferedReader.readLine(java.base@14.0.2/BufferedReader.java:326)
-	- locked <0x00000006a1301880> (a java.io.InputStreamReader)
-	at java.io.BufferedReader.readLine(java.base@14.0.2/BufferedReader.java:392)
-	at com.intellij.rt.execution.application.AppMainV2$1.run(AppMainV2.java:47)
-
-   Locked ownable synchronizers:
-	- <0x00000006a14fa548> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
-
-"Notification Thread" #13 daemon prio=9 os_prio=0 cpu=0.09ms elapsed=171.07s allocated=0B defined_classes=0 tid=0x00007f02783b1800 nid=0x36dea runnable  [0x0000000000000000]
-   java.lang.Thread.State: RUNNABLE
-
-   Locked ownable synchronizers:
-	- None
-
-"Attach Listener" #14 daemon prio=9 os_prio=0 cpu=19.72ms elapsed=170.00s allocated=590K defined_classes=25 tid=0x00007f0224001000 nid=0x36df8 waiting on condition  [0x0000000000000000]
-   java.lang.Thread.State: RUNNABLE
-
-   Locked ownable synchronizers:
-	- None
+...
 
 "VM Thread" os_prio=0 cpu=9.51ms elapsed=171.19s tid=0x00007f0278303000 nid=0x36ddd runnable  
 
@@ -150,11 +59,13 @@ _java_thread_list=0x00007f020c001e80, length=12, elements={
 # Garbage collection information
 ## jStack
 Find the PID of the running java application and add to the following command:<br>
-```jstack -l <PID>```
+```jstack -l <PID>``` <br>
 Option `-l` is used print information about thread locks (e.g. deadlocks)
 
 The following GC information is part of the output from the above command:
 ```
+...
+
 "GC Thread#0" os_prio=0 cpu=0.33ms elapsed=171.20s tid=0x00007f02780b2800 nid=0x36dd8 runnable  
 
 "G1 Main Marker" os_prio=0 cpu=0.06ms elapsed=171.20s tid=0x00007f02780e3000 nid=0x36dd9 runnable  
