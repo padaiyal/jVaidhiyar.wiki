@@ -13,8 +13,8 @@ long maxMemoryInBytes = extendedMemoryUsage.getMax();
 ```
 ```
 
-
 ## Generate heap dump
+### Code
 ```
 // Generate a heap dump.
 Path destinationDirectory = ...;
@@ -26,11 +26,11 @@ JvmUtility.generateHeapDump(
     dumpOnlyLiveObjects
 );
 ```
+### Output
 The output would be a .hprof file generated in the destination path provided.
 It can be opened with tools like Eclipse MAT as shown [here](https://www.vogella.com/tutorials/EclipseMemoryAnalyzer/article.html).
 
 # Thread information
-
 ## Code
 ```
 // Get information on JVM threads.
@@ -53,7 +53,6 @@ for (ExtendedThreadInfo extendedThreadInfo : extendedThreadInfos) {
 }
 System.out.print(results.toString());
 ```
-
 ## Sample output
 ```
 threadName: main, threadId: 1, state: RUNNABLE, cpu: -1.0, allocatedMemoryBytes: 7983144
@@ -89,4 +88,15 @@ System.out.print(results.toString());
 ```
 name: G1 Old Generation, collectionCount: 0, collectionMilliseconds:0
 name: G1 Young Generation, collectionCount: 5, collectionMilliseconds:17
+```
+
+# Garbage collection information
+
+## Code
+```
+// Get the configured VM options.
+JsonArray vmOptions = JvmUtility.getAllVmOptions();
+```
+## Sample output
+```
 ```
