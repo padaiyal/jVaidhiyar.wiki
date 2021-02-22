@@ -169,3 +169,6 @@ The following GC information is part of the output from the above command:
 JNI global refs: 16, weak refs: 0
 
 ```
+# References
+[1] https://docs.oracle.com/javase/7/docs/technotes/tools/share/jstack.html
+[2] https://docs.oracle.com/javase/7/docs/technotes/tools/share/jmap.html
