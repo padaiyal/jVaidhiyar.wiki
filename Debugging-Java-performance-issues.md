@@ -280,7 +280,7 @@ public class GcHogger {
 #### Symptoms
 * Java application/service stopped abruptly.
 #### Triage process
-* Using crash logs
+* [Using crash logs](https://github.com/padaiyal/jVaidhiyar/wiki/Java-application-crash) - Analyze sections of crash logs to root cause issue.
 * [Using jVaidhiyar](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#vm-options) - Check for memory, thread CPU usage, VM options and GC activity over time.
 ##### Additional approaches
 #### Problem in code
