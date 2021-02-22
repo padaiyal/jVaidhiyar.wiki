@@ -183,13 +183,16 @@ public class CpuHogger{
 * Java application memory usage is higher than usual.
 * Java application memory usage is close to the maximum allocatable heap memory (Represented by the `Xmx` VM option)
 #### Triage process 
-* [Using jMap](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jmap-2)
-  * Generate a heap dump when the memory usage is high to identify threads associated with large objects in memory.
+* Using jMap
+  * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jmap-2) when the memory usage is high to identify threads associated with large objects in memory.
 * Using jVisualVM
-  * [Monitor threads that are running when the memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#thread-information).
-  * [Generate a heap dump when the memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#heap-information).
-* Using jFlightRecorder - [Analyze heap usage and thread info](https://github.com/padaiyal/jVaidhiyar/wiki/Flight-Recorder) to correlate culpable threads with high memory usage.
-* Using jVaidhiyar - Analyze [heap info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#get-jvm-memory-usage) and [thread info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar) to correlate culpable threads with high memory usage or [generate a heap dump when the memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#generate-heap-dump) to identify threads associated with large objects in memory.
+  * [Analyze threads](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#thread-information) that are running when the [memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#heap-information) to correlate culpable threads with high memory usage.
+  * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#heap-information) when the memory usage is high to identify threads associated with large objects in memory..
+* Using jFlightRecorder
+  * [Analyze heap usage and thread info](https://github.com/padaiyal/jVaidhiyar/wiki/Flight-Recorder) to correlate culpable threads with high memory usage.
+* Using jVaidhiyar
+  * Analyze [heap info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#get-jvm-memory-usage) and [thread info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar) to correlate culpable threads with high memory usage
+  * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#generate-heap-dump) when the memory usage is high to identify threads associated with large objects in memory.
 #### Trigger code
 ```
 import java.util.Random;
