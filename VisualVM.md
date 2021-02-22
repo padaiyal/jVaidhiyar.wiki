@@ -27,7 +27,7 @@ To view the thread information follow these steps:
 Sample Thread dump output:<br>
 ![visualVMThreadDump](https://user-images.githubusercontent.com/24996365/108669919-f3983400-74ab-11eb-9dec-499bf1eef6c5.png)
 
-Use this [guide](https://dzone.com/articles/how-to-read-a-thread-dump) to learn to read the output generated.<br>
+Use this [guide](https://dzone.com/articles/how-to-read-a-thread-dump) to understand the output generated.<br>
 
 # Garbage collection information
 To view garbage collection activity follow these steps:
