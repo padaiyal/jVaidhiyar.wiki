@@ -13,7 +13,7 @@ There are 2 ways to specify the VM options: <br>
   This runs the java class file called `TestClass` with an `Xmx` VM option set to `4g`. <br>
   The `Xmx` Vm option is used to configure the maximum allocatable heap memory. <br>
 
-* **As a .vmoptions file.**
+* **As a .vmoptions file.** <br>
   In some cases, the VM options can be found in a file with the `.vmoptions` extension the same directory as the .class or executable file.   <br>
   The required VM options can be specified in the file as follows:
   ```
