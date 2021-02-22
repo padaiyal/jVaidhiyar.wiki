@@ -22,7 +22,9 @@ jStack is a command-line tool that displays stack traces of Java threads for a s
 This is a tool that's included with the Oracle and Open JDK distributions. <br>
 
 jStack can be used to get thread information with the following command:<br>
-```jstack -l <PID>```<br>
+```
+$ jstack -l <PID>
+```<br>
 
 Replace <PID> with the PID of the Java application to get thread information. 
 Option `-l` is used print information about thread locks (e.g. deadlocks). Other options to get heap information can be found at [1]<br>
@@ -68,7 +70,9 @@ Use this [guide](https://dzone.com/articles/how-to-read-a-thread-dump) to unders
 jStack is a command-line tool that displays stack traces of Java threads for a specific process. It can be used for debugging JVM threads and detect deadlocks. If you are using Windows OS, jStack will not work if `dbgeng.dll` (Debugging tools for Windows) is not installed and 'PATH' environment variable doesn't point to the location of `jvm.dll`.<br>
 
 jStack can be used to get garbage collector information with the following command:<br>
-```jstack -l <PID>```<br>
+```
+$ jstack -l <PID>
+```<br>
 
 Replace <PID> with the PID of the Java application to get garbage collector information.
 Option `-l` is used print information about thread locks (e.g. deadlocks). Other options to get heap information can be found at [1]. <br>
