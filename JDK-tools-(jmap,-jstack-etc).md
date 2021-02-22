@@ -2,6 +2,7 @@ jStack is a command-line tool that displays stack traces of Java threads for a s
 # Heap information
 ## jmap [2]
 jmap is a tool to print and export information on the JVM memory.
+It can be used to generate a heap dump as follows:
 ```
 $ jmap -dump:live,file=<DESTINATION_FILEPATH> <JAVA_PROCESS_ID>
 ```
@@ -12,7 +13,7 @@ The options used in the command are as follows:
 
 Other options to get heap information can be found at [2]. <br>
 The output would be a .hprof file generated in the destination path provided. <br>
-It can be opened with tools like Eclipse MAT as shown [here](https://www.vogella.com/tutorials/EclipseMemoryAnalyzer/article.html).
+It can be opened with tools like Eclipse Memory Analyzer Tool (MAT) as shown [here](https://www.vogella.com/tutorials/EclipseMemoryAnalyzer/article.html).
 
 
 # Thread information
