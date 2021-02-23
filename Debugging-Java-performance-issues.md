@@ -106,14 +106,14 @@ The Garbage Collection is an automatic process which main task is to free up the
 
 ![Memory Fragmentation](https://user-images.githubusercontent.com/24996365/108644382-bbc5c800-747c-11eb-8fea-1522b7985a57.jpg)
 
-In general, every GC triggers a **stop-the-world** pause. Stop-the World pause occurs when the GC freezes all the running Java applications in the JVM so the GC can perform its tasks. The length of this pause depends on the GC algorithm. A longer delay decreases the algorithm's overall performance and increases its latency, so it is essential to reduce the wait time as much as possible. A way to minimize the `stop-the-World` pause is by using Concurrency, which performs some GC tasks while the application threads are running. 
+In general, every GC triggers a **stop-the-world** pause. Stop-the World pause occurs when the GC freezes all the running Java applications in the JVM so the GC can perform its tasks. The length of this pause depends on the GC algorithm. A longer delay decreases the algorithm's overall performance and increases its latency, so it is essential to reduce the wait time as much as possible. A way to minimize the `stop-the-world` pause is by using Concurrency, which performs some GC tasks while the application threads are running. 
 
 GC has two general steps that it follows to free up unnecessary memory:
 * **Marking**: In this phase the GC algorithm identifies all the reachable objects starting from the GC (e.g. local variables, input parameters of the method being executed, static fields, etc.). It traverses all the referenced objects and mark them as "live" [[6]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). Depending on the algorithm used, the marking can be stored within the object as a mark bit, or it can be stored in a MarkBitMap [[8]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references)
 
 * **Collecting**: Once marking is done, the GC needs to collect the garbage objects. The approaches vary by GC, but there are three ways they handle the unreferenced data:
     * **Mark and sweep** is the simplest way. After marking the object, it deletes them from memory. Its main disadvantage is that it causes heap fragmentation. 
-    * **Mark-sweep-compact**, which solves the issue of heap fragmentation but compacting used memory together. A downside of this is an increase in `stop-the-World` pause length and thus the Java application latency. 
+    * **Mark-sweep-compact**, which solves the issue of heap fragmentation but compacting used memory together. A downside of this is an increase in `stop-the-world` pause length and thus the Java application latency. 
     * **Mark and copy** can be used to reduce the delay. Mark and copy work by marking and copying the live objects into another section of the heap. Because the GC can do copying and marking simultaneously, it reduces the `stop-the-world` pause, but it requires more heap memory [[6]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). 
 
 A garbage collector can be named differently depending on the location of the heap it processes:
@@ -126,10 +126,10 @@ It is important to mention that there exist situations in which objects inside t
 The following lists show some of the most popular Garbage Collector Algorithms used:
 
 #### Serial Garbage Collector [[12]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references)
-It is one of the simplest GCs. It is a single-threaded GC, and it will trigger the `stop-the-World` event when it processes the heap. In young generations, it uses mark and copy, and in old generations, it uses mark-sweep-compact. It is useful for single-processor systems, like Docker containers and virtual machines. Add the VM option `-XX:+UseSerialGC` to use this GC .
+It is one of the simplest GCs. It is a single-threaded GC, and it will trigger the `stop-the-world` event when it processes the heap. In young generations, it uses mark and copy, and in old generations, it uses mark-sweep-compact. It is useful for single-processor systems, like Docker containers and virtual machines. Add the VM option `-XX:+UseSerialGC` to use this GC .
 
 #### Parallel Garbage Collector [[12]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references)
-It is also known as throughput GC is a multithreaded GC, and like the Serial GC, it also triggers a `stop-the-World` event when it processes the heap. During minor GC, it marks and copies the referenced objects from one region to another. In Major GC, it uses mark-sweep-compact with multiple threads. It reduces `stop-the-world` pauses compared to Serial GC, though there is no guarantee that the pauses will be very short compared to the algorithms described below. Add the VM option `-XX:+UseParallelGC` to use this GC.
+It is also known as throughput GC is a multithreaded GC, and like the Serial GC, it also triggers a `stop-the-world` event when it processes the heap. During minor GC, it marks and copies the referenced objects from one region to another. In Major GC, it uses mark-sweep-compact with multiple threads. It reduces `stop-the-world` pauses compared to Serial GC, though there is no guarantee that the pauses will be very short compared to the algorithms described below. Add the VM option `-XX:+UseParallelGC` to use this GC.
 
 #### Concurrent Mark Sweep (CMS) Garbage Collector 
 It is a concurrent multithreaded GC. It uses Mark and Copy in the Young generation and Mark and Sweep in the Old generation. A major flaw of this algorithm is that when the Old generation is fragmented, it needs to trigger a `stop-the-world` event to compact the Old generation region, defeating the purpose of concurrent mark and sweep [[12]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references).
