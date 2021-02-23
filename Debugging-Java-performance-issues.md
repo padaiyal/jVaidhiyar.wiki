@@ -354,6 +354,7 @@ public class MemoryHogger {
 
 ## Questions?
 What's the difference between Method Area vs. Permanent Generation/Metaspace?
+What is a dirty card? Are bits changed? 
 
 ## References
 [1] https://blogs.oracle.com/jonthecollector/presenting-the-permanent-generation <br>
