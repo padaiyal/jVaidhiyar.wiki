@@ -174,8 +174,7 @@ Add the VM option `-XX:+UseG1GC` to use this GC [[13]](https://github.com/padaiy
     * Retrieve [threads info](https://github.com/padaiyal/jVaidhiyar/wiki/Java-Flight-Recorder) to identify the thread with the most CPU consumption, and correlate the data to [garbage collector activity](https://github.com/padaiyal/jVaidhiyar/wiki/Java-Flight-Recorder).
  
 * Using jVaidhiyar
-    * Retrieve [threads info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#thread-information) to detect the thread with the highest CPU usage and correlate it to [garbage collector thread activity](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#garbage-collection-information) .
-### Additional approaches
+    * Retrieve [threads info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#thread-information) to detect the thread with the highest CPU usage and correlate it to [garbage collector thread activity](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#garbage-collection-information).
 #### Trigger code
 The following code iterates a number of times and during each iteration it increases the value of the counter by 1 and then prints the new value. The large number of iterations provided increases the CPU usage that the program needs to execute and thus hoggers the limited CPU resources available.
 ```
@@ -238,17 +237,23 @@ public class MemoryHogger {
 * If hard limits aren't possible, add a soft limit after which a warning will be generated.
 
 
-### Scenario 3 - High GC activity. - Silvia
+### Scenario 3 - High GC activity.
 #### Symptoms
 * Java application will have higher CPU usage as the Garbage Collector may need to work overtime to sweep unused objects from the heap.
 * Java application could crash with `java.lang.OutOfMemoryError: Java heap space` if the Garbage Collector is not able to de-allocate more memory what is needed to allocate.
 
 #### Triage process
-* [Using jStack](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jstack-1)
-* [Using jVisualVM](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#garbage-collection-information)
-* [Using jFlightRecorder](https://github.com/padaiyal/jVaidhiyar/wiki/Flight-Recorder#garbage-collection-information)
-* [Using Vaidhiyar](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#garbage-collection-information)
-### Additional approaches
+* Using jStack
+    * [Generate thread dump](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jstack-1) to analyze garbage collector activity.
+* Using jMap
+    * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jmap-2) when the memory usage is high to identify threads associated with large objects in memory.
+* Using jVisualVM
+  * [Analyze threads](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#thread-information) that are running when the [memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#heap-information) to correlate culpable threads with high memory usage.
+  * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#heap-information) when the [garbage collector activity](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#garbage-collection-information) is high to identify large unused objects.
+* Using jFlightRecorder
+    * [Analyze heap usage and garbage collector activity](https://github.com/padaiyal/jVaidhiyar/wiki/Java-Flight-Recorder) to correlate culpable large unused objects.
+* Using Vaidhiyar
+  * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#generate-heap-dump) and retrieve [garbage collection info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar) when the memory usage is high to evaluate heap size.
 #### Trigger code
 
 The following application creates a large number of instances of Number and adds the even Numbers to a list. The huge number of instances created and the size of each of them (~16 Bytes) triggers the Garbage Collector to clean up the unreferenced objects (i.e. odd Numbers) to avoid an `OutOfMemoryError`. 
