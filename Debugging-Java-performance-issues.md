@@ -58,15 +58,13 @@ It is used to store the address of the instruction being executed. Each JVM thre
 When a new thread is created, a new Stack is created for that specific thread, meaning that no threads can share the same stack. <br> The stack datastructure uses a last-in-first-out (LIFO) approach. When a new method is called, a new stack frame is pushed onto the stack, and the JVM performs the defined operations. Once the function terminates, the stack frame is popped. The stack frame has three main parts: local variables, operand stack, and frame data.
 
 #### Local variables
-Local variables are stored as an array whose size is determined at compile time. The data type determines the size of each entry in the collection. Each entry is ~ bytes.
-| types | Entry Size|
-|--------|--------------------|
-|int, float, reference |  One |
-| | |
-| | |
-. Values of type' int,' 'float,' 'reference' and 'returnAddress' are stored as one entry. <br>
-In the case of 'byte,' 'short,' 'char' and 'boolean' are first converted to 'int' and then loaded into the array. <br>
-On the other hand, values of type 'long' and 'double' occupy two entries. All objects are not stored as a reference to their address in the heap.
+Local variables are stored as an array whose size is determined at compile time. The data type determines the size of each entry in the collection. Each entry or slot has a size of 4 bytes.
+
+| Types                      | Entry Size               |
+|----------------------------|--------------------------|
+| int, float, reference      | One                      |
+| byte, short, char, boolean | One after parsing to int |
+| long, double               | Two                      |
 
 #### Operand stack
 The operand stack is a last-in-first-out (LIFO) stack. It stores the values needed for an intermediate operation, such as local variables and values. Take a look at the following example:
@@ -79,7 +77,7 @@ int c = a + b;
 The frame data contains symbolic references to the constant pool and the Exception table [[9]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). The exception table stores the information for each exception that the application throws, its type, a range that specifies lines where the program can throw an error, and the target (line) that can handle the exception [[18]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references).
 
 ### Native Method Stacks [[9]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references)
-Stores Native method data. Native methods are methods that are written in a language other than Java, like C or C++. When a thread calls a Java method, it uses the Java stack, but if it invokes a native method, it uses the Native Method Stacks. The stacks behave differently depending on the language used. If the native method uses a C-linkage model, then C stacks are used.
+Stores Native method data. Native methods are methods that are written in a language other than Java, like C or C++. When a thread calls a Java method, it uses the Java stack, but if it invokes a native method, it uses the Native Method Stacks. The stacks behave differently depending on the language used. If the native method uses a `C-linkage model`, then C stacks are used.
 
 ### Method Area
 This part of the JVM memory area stores all the class-level data (field types, modifiers, method code, etc.). It is created once the JVM starts and can be configured to be of dynamic or fixed size. It is shared by the same thread and stored in the heap [[3]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). For each loaded Class, the JVM stores the following information:
