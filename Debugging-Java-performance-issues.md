@@ -166,10 +166,15 @@ Add the VM option `-XX:+UseG1GC` to use this GC [[13]](https://github.com/padaiy
 * Java application has lower performance and may also slow down the system.
 * System may be unresponsive.
 #### Triage process
-* [Using jStack](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jstack)
-* [Using jVisualVM](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#thread-information)
-* [Using jFlightRecorder](https://github.com/padaiyal/jVaidhiyar/wiki/Flight-Recorder#thread-information)
-* [Using jVaidhiyar](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#thread-information)
+* Using jStack
+    * Generate a [thread dump](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jstack-1) when the CPU usage is high to get more detailed information about thread activity and correlate data to [garbage collector cpu usage](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jstack-1).
+* Using jVisualVM 
+    * Analyze [threads](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#thread-information) to find the thread that consumes the most CPU and compare the data to [garbage collector activity](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#garbage-collection-information).
+* Using jFlightRecorder
+    * Retrieve [threads info](https://github.com/padaiyal/jVaidhiyar/wiki/Java-Flight-Recorder) to identify the thread with the most CPU consumption, and correlate the data to [garbage collector activity](https://github.com/padaiyal/jVaidhiyar/wiki/Java-Flight-Recorder).
+ 
+* Using jVaidhiyar
+    * Retrieve [threads info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#thread-information) to detect the thread with the highest CPU usage and correlate it to [garbage collector thread activity](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#garbage-collection-information) .
 ### Additional approaches
 #### Trigger code
 The following code iterates a number of times and during each iteration it increases the value of the counter by 1 and then prints the new value. The large number of iterations provided increases the CPU usage that the program needs to execute and thus hoggers the limited CPU resources available.
@@ -200,9 +205,9 @@ public class CpuHogger{
   * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jmap-2) when the memory usage is high to identify threads associated with large objects in memory.
 * Using jVisualVM
   * [Analyze threads](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#thread-information) that are running when the [memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#heap-information) to correlate culpable threads with high memory usage.
-  * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#heap-information) when the memory usage is high to identify threads associated with large objects in memory..
+  * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#heap-information) when the memory usage is high to identify threads associated with large objects in memory.
 * Using jFlightRecorder
-  * [Analyze heap usage and thread info](https://github.com/padaiyal/jVaidhiyar/wiki/Flight-Recorder) to correlate culpable threads with high memory usage.
+  * [Analyze heap usage and thread info](https://github.com/padaiyal/jVaidhiyar/wiki/Java-Flight-Recorder) to correlate culpable threads with high memory usage.
 * Using jVaidhiyar
   * Analyze [heap info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#get-jvm-memory-usage) and [thread info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar) to correlate culpable threads with high memory usage
   * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#generate-heap-dump) when the memory usage is high to identify threads associated with large objects in memory.
