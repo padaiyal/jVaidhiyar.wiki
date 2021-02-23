@@ -353,7 +353,7 @@ public class MemoryHogger {
 |Runtime friendly|`-- is en-dash, --- is em-dash`|-- is en-dash, --- is em-dash|'Isn't this fun?'            |'Isn't this fun?'            |
 
 ## Questions?
-Open an issue here.
+What's the difference between Method Area vs. Permanent Generation/Metaspace?
 
 ## References
 [1] https://blogs.oracle.com/jonthecollector/presenting-the-permanent-generation <br>
