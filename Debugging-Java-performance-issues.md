@@ -66,6 +66,7 @@ On the other hand, values of type 'long' and 'double' occupy two entries. All ob
 #### Operand stack
 The operand stack is a frame that contains a last-in-first-out (LIFO) stack. It is used as a workspace that stores intermediate operations. If a value is pushed into the operand stack, that value can be popped and used. 
 
+#### Frame data
 The frame data contains symbolic references to the constant pool and the Exception table [[9]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). The exception table stores the information for each exception that the application throws, its type, a range that specifies lines where the program can throw an error, and the target (line) that can handle the exception [[18]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references).
 
 ### Native Method Stacks [[9]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references)
