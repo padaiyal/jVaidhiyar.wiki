@@ -1,1 +1,0 @@
-The heap dumps the stack
