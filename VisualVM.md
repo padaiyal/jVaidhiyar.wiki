@@ -11,9 +11,9 @@ To generate a heap dump follow these steps:
 
 ![visualVMHeap](https://user-images.githubusercontent.com/24996365/108668846-ed08bd00-74a9-11eb-9cb8-ca078e635a96.png)
 
-Heap dump:<br>
+Information on the generated heap dump can be viewed here:<br>
 ![visualVmHeapDump](https://user-images.githubusercontent.com/24996365/108669710-8e444300-74ab-11eb-9963-2a61377ca5b5.png)
-
+Or the heap dump can be analyzed using tools like Eclipse Memory Analyzer Tool (MAT) as shown [here](https://www.vogella.com/tutorials/EclipseMemoryAnalyzer/article.html).<br>
 
 # Thread information
 To view the thread information follow these steps:
