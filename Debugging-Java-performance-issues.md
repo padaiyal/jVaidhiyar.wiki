@@ -69,10 +69,23 @@ Local variables are stored as an array whose size is determined at compile time.
 #### Operand stack
 The operand stack is a last-in-first-out (LIFO) stack. It stores the values needed for an intermediate operation, such as local variables and values. Take a look at the following example:
 ```
-int a = 1;
-int b = 2;
+int a = 5;
+int b = 4;
 int c = a + b;
 ```
+The above code generates the following bytecode:
+```
+0: iconst_1
+1: istore_0
+2: iconst_2
+3: istore_1
+4: iload_0
+5: iload_1
+6: iadd
+7: istore_2
+```
+Lines 0 to 3 initializes `a` and `b`. In lines 4 and 5, the thread gets and pushs the values 5 and 4 into the operand stack, The `iadd` pops the two values, adds them together and pushes them back to the operand stack. Line 7 tells the thread to store the result in `c`.
+
 #### Frame data
 The frame data contains symbolic references to the constant pool and the Exception table [[9]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). The exception table stores the information for each exception that the application throws, its type, a range that specifies lines where the program can throw an error, and the target (line) that can handle the exception [[18]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references).
 
