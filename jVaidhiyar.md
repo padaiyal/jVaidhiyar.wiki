@@ -53,6 +53,8 @@ for (ExtendedThreadInfo extendedThreadInfo : extendedThreadInfos) {
 }
 System.out.print(results.toString());
 ```
+The `ExtendedThreadInfo` object contains a [ThreadInfo](https://docs.oracle.com/javase/8/docs/api/java/lang/Thread.htmlhttps://docs.oracle.com/javase/8/docs/api/java/lang/Thread.html) object which can be used to retrieve more information.
+
 ## Sample output
 ```
 threadName: main, threadId: 1, state: RUNNABLE, cpu: -1.0, allocatedMemoryBytes: 7983144
