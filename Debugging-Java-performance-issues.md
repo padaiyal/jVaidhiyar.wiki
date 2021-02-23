@@ -246,14 +246,14 @@ public class MemoryHogger {
 * Using jStack
     * [Generate thread dump](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jstack-1) to analyze garbage collector activity.
 * Using jMap
-    * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jmap-2) when the memory usage is high to identify threads associated with large objects in memory.
+    * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/JDK-tools-(jmap,-jstack-etc)#jmap-2) to see if heap usage is close to the heap size.
 * Using jVisualVM
   * [Analyze threads](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#thread-information) that are running when the [memory usage is high](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#heap-information) to correlate culpable threads with high memory usage.
   * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#heap-information) when the [garbage collector activity](https://github.com/padaiyal/jVaidhiyar/wiki/VisualVM#garbage-collection-information) is high to identify large unused objects.
 * Using jFlightRecorder
     * [Analyze heap usage and garbage collector activity](https://github.com/padaiyal/jVaidhiyar/wiki/Java-Flight-Recorder) to correlate culpable large unused objects.
 * Using Vaidhiyar
-  * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#generate-heap-dump) and retrieve [garbage collection info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar) when the memory usage is high to evaluate heap size.
+  * [Generate a heap dump](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#generate-heap-dump) and retrieve [garbage collection info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar) to evaluate heap size and memory usage.
 #### Trigger code
 
 The following application creates a large number of instances of Number and adds the even Numbers to a list. The huge number of instances created and the size of each of them (~16 Bytes) triggers the Garbage Collector to clean up the unreferenced objects (i.e. odd Numbers) to avoid an `OutOfMemoryError`. 
