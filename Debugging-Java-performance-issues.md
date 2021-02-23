@@ -285,8 +285,15 @@ public class GcHogger {
 #### Symptoms
 * Java application/service stopped abruptly.
 #### Triage process
-* [Using crash logs](https://github.com/padaiyal/jVaidhiyar/wiki/Java-application-crash) - Analyze sections of crash logs to root cause issue.
-* [Using jVaidhiyar](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#vm-options) - Check for memory, thread CPU usage, VM options and GC activity over time.
+* Using crash logs
+  * [Analyze sections of crash logs](https://github.com/padaiyal/jVaidhiyar/wiki/Java-application-crash) to root cause issue, especially in case of invalid actions that cause the crash, check the thread info to see which threads may be making the call that caused the crash.
+* Using jVaidhiyar
+  * If it's an `Out of memory` (OOM) error
+    * Check for [memory usage](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#get-jvm-memory-usage) and [thread info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#thread-information) trend, identify threads that were running when the memory usage was high.
+    * Check [VM options](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#vm-options) and [memory usage info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#get-jvm-memory-usage) to see if the maximum heap size is as per the application requirements.
+  * If it's a `GC overhead limit exceeded` error
+    * Check the [thread info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#thread-information) trend to see which threads were allocating the most memory. 
+    * Check the [GC activity](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#garbage-collection-information) and [thread info](https://github.com/padaiyal/jVaidhiyar/wiki/jVaidhiyar#thread-information) over time and monitor any logging the application may be doing to identify what is happening right before GC overworks.
 ##### Additional approaches
 #### Problem in code
 ##### Unsupported action crash [17]
