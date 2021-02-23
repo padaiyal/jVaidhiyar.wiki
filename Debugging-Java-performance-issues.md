@@ -191,22 +191,29 @@ Add the VM option `-XX:+UseG1GC` to use this GC [[13]](https://github.com/padaiy
 #### Trigger code
 The following code iterates a number of times and during each iteration it increases the value of the counter by 1 and then prints the new value. The large number of iterations provided increases the CPU usage that the program needs to execute and thus hoggers the limited CPU resources available.
 ```
-public class CpuHogger{
-  public static void work(long maxIterations) {
+public class CpuHogger implements Runnable{
+  
+  private static final long maxIterations = Long.MAX_VALUE;
+  
+  public static void main(String[] args){
+    int maxThreads = 5;
+    for (int i = 0; i < maxThreads; i++) {
+      Thread cpuHoggerThread = new Thread(new CpuHogger());
+      cpuHoggerThread.start();
+    }
+  }
+
+  @Override
+  public void run() {
     int counter = 0;
     for (long i = 0; i < maxIterations; i++) {
       counter++;
-      System.out.println(counter);
     }
-  }
-  public static void main(String[] args){
-    long maxIterations = Long.MAX_VALUE;
-    work(maxIterations);
   }
 }
 ```
 #### Remediation steps
-* Add maximum and minimum value for numeric input.
+* Add maximum and minimum value for number of max iterations.
 
 ### Scenario 2 - Heap hogger thread/s.
 #### Symptoms
@@ -287,6 +294,7 @@ public class GcHogger {
       this.valueBinary = valueBinary;
     }
   }
+
   public static void run(long maxIterations) {
     List<Number> someNums = new ArrayList<>();
     for (long i = 0; i < maxIterations; i++) {
@@ -295,14 +303,14 @@ public class GcHogger {
       String hex = Long.toHexString(i);
       String binary = Long.toBinaryString(i);
       Number num = new Number(value, hex, binary);
-      if (i%2 == 0) {
+      if (i%5 == 0) {
         someNums.add(num);
       }
     }
   }
 
   public static void main(String[] args){
-    long maxForLoop = 300_000;
+    long maxForLoop = 100_000_000;
     run(maxForLoop);
   }
 }
