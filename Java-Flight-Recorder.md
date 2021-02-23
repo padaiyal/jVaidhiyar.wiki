@@ -1,4 +1,4 @@
-Java Flight Recorder (JFR) is a tool used for troubleshooting and profiling data about running Java applications. It is integrated into the Java Virtual Machine (JVM) [1]. It can be used to get thread dump, heap dump, and garbage collection information.
+Java Flight Recorder (JFR) is a tool used for troubleshooting and profiling data about running Java applications. It is integrated into the Java Virtual Machine (JVM) [1] since JDK7(u4) [3]. It can be used to get thread dump, heap dump, and garbage collection information.
 
 JFR can be used by adding the following VMOptions:
 
@@ -16,8 +16,5 @@ JFR generates a .jfr file which can be opened with tools like JDK Mission Contro
 
 # References
 [1] https://docs.oracle.com/javacomponents/jmc-5-4/jfr-runtime-guide/about.htm#JFRUH170 <br>
-[2] https://docs.oracle.com/javacomponents/jmc-5-4/jfr-runtime-guide/run.htm#JFRUH176
-
-
-# Questions
-* Since what JDK version is the flight recorder feature available?
+[2] https://docs.oracle.com/javacomponents/jmc-5-4/jfr-runtime-guide/run.htm#JFRUH176 <br>
+[3] https://www.overops.com/blog/oracle-java-mission-control-the-ultimate-guide/ <br>
