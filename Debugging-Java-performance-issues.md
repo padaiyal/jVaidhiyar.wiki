@@ -58,14 +58,23 @@ It is used to store the address of the instruction being executed. Each JVM thre
 When a new thread is created, a new Stack is created for that specific thread, meaning that no threads can share the same stack. <br> The stack datastructure uses a last-in-first-out (LIFO) approach. When a new method is called, a new stack frame is pushed onto the stack, and the JVM performs the defined operations. Once the function terminates, the stack frame is popped. The stack frame has three main parts: local variables, operand stack, and frame data.
 
 #### Local variables
-Local variables are stored as an array whose size is determined at compile time. 
-The data type determines the size of each entry in the collection. Values of type' int,' 'float,' 'reference' and 'returnAddress' are stored as one entry. <br>
+Local variables are stored as an array whose size is determined at compile time. The data type determines the size of each entry in the collection. Each entry is ~ bytes.
+| types | Entry Size|
+|--------|--------------------|
+|int, float, reference |  One |
+| | |
+| | |
+. Values of type' int,' 'float,' 'reference' and 'returnAddress' are stored as one entry. <br>
 In the case of 'byte,' 'short,' 'char' and 'boolean' are first converted to 'int' and then loaded into the array. <br>
 On the other hand, values of type 'long' and 'double' occupy two entries. All objects are not stored as a reference to their address in the heap.
 
 #### Operand stack
-The operand stack is a frame that contains a last-in-first-out (LIFO) stack. It is used as a workspace that stores intermediate operations. If a value is pushed into the operand stack, that value can be popped and used. 
-
+The operand stack is a last-in-first-out (LIFO) stack. It stores the values needed for an intermediate operation, such as local variables and values. Take a look at the following example:
+```
+int a = 1;
+int b = 2;
+int c = a + b;
+```
 #### Frame data
 The frame data contains symbolic references to the constant pool and the Exception table [[9]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references). The exception table stores the information for each exception that the application throws, its type, a range that specifies lines where the program can throw an error, and the target (line) that can handle the exception [[18]](https://github.com/padaiyal/jVaidhiyar/wiki/Debugging-Java-performance-issues#references).
 
