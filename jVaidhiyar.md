@@ -2,15 +2,48 @@
 ## Get JVM memory usage
 ### Code
 ```
-// Get the heap or non heap memory info.
-ExtendedMemoryUsage extendedMemoryUsage = JvmUtility.getHeapMemoryUsage(); // Or JvmUtility.getNonHeapMemoryUsage()
-double memoryUsagePercentage = extendedMemoryUsage.getMemoryUsagePercentage();
-long initMemoryInBytes = extendedMemoryUsage.getInit();
-long committedMemoryInBytes = extendedMemoryUsage.getCommitted();
-long maxMemoryInBytes = extendedMemoryUsage.getMax();
+// Get the heap memory info.
+    ExtendedMemoryUsage extendedMemoryUsage = JvmUtility.getHeapMemoryUsage(); // Or JvmUtility.getNonHeapMemoryUsage()
+    double memoryUsagePercentage = extendedMemoryUsage.getMemoryUsagePercentage();
+    long initMemoryInBytes = extendedMemoryUsage.getInit();
+    long committedMemoryInBytes = extendedMemoryUsage.getCommitted();
+    long maxMemoryInBytes = extendedMemoryUsage.getMax();
+
+    System.out.println("HEAP MEMORY INFO\n_________________________________________");
+    System.out.println("memoryUsage % = " + memoryUsagePercentage);
+    System.out.println("initMemoryInBytes % = " + initMemoryInBytes);
+    System.out.println("committedMemoryInBytes % = " + committedMemoryInBytes);
+    System.out.println("maxMemoryInBytes % = " + maxMemoryInBytes);
+
+    // Get non-heap memory info.
+    extendedMemoryUsage = JvmUtility.getNonHeapMemoryUsage();
+    memoryUsagePercentage = extendedMemoryUsage.getMemoryUsagePercentage();
+    initMemoryInBytes = extendedMemoryUsage.getInit();
+    committedMemoryInBytes = extendedMemoryUsage.getCommitted();
+    maxMemoryInBytes = extendedMemoryUsage.getMax();
+
+    System.out.println("\n\nNON HEAP MEMORY INFO\n_________________________________________");
+    System.out.println("memoryUsage % = " + memoryUsagePercentage);
+    System.out.println("initMemoryInBytes % = " + initMemoryInBytes);
+    System.out.println("committedMemoryInBytes % = " + committedMemoryInBytes);
+    System.out.println("maxMemoryInBytes % = " + maxMemoryInBytes);
 ```
 ### Sample output
 ```
+HEAP MEMORY INFO
+_________________________________________
+memoryUsage % = 0.0013468013468013469
+initMemoryInBytes % = 195035136
+committedMemoryInBytes % = 195035136
+maxMemoryInBytes % = 3114270720
+
+
+NON HEAP MEMORY INFO
+_________________________________________
+memoryUsage % = -1.0
+initMemoryInBytes % = 7667712
+committedMemoryInBytes % = 21823488
+maxMemoryInBytes % = -1
 ```
 
 ## Generate heap dump
