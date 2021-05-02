@@ -134,7 +134,7 @@ Add the VM option `-XX:+UseG1GC` to use this GC [[13]](https://github.com/padaiy
 
 ## Not so perfect application
 
-### Scenario 1 - CPU hogger thread/s.  - Silvia
+### Scenario 1 - CPU hogger thread/s
 #### Symptoms
 * Java application has lower performance and may also slow down the system.
 * System may be unresponsive.
